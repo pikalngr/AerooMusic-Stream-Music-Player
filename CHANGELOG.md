@@ -1,0 +1,61 @@
+# Changelog
+
+All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
+
+## [0.1.0-beta.1] - 2026-12-29
+
+First public beta pre-release. App version: `0.1.0` (`versionCode 1`); release tag: `v0.1.0-beta.1`; channel: Beta (Pre-release).
+
+### New Features
+
+- YouTube Music integration as the only metadata/streaming provider: home feed, search with filters, artist/album/playlist detail pages, radio, and library views.
+- BitChord stream engine (InnerTubeX resolver with multi-client format selection and NewPipe fallback) inside one Media3 `MediaSessionService` for background playback.
+- Auto queue with genre locking via Last.fm tags/similarity when an API key is configured, and YouTube Music radio + same-artist "Auto mix" fallback when tags/key are unavailable.
+- Full queue controls: play all from playlist/album/artist detail, play next, move up/down, remove from queue, add to queue, clear queue, shuffle, repeat (off/all/one), and manual skip.
+- Home hero playlist recommendations as a horizontal card-deck carousel from YouTube Music home shelves (up to 8 playlists, with `FEmusic_explore` / `FEmusic_new_releases` supplements when fewer than 8 are returned); single-track hero card remains only as fallback.
+- Home shelves: Continue Listening (recent tracks), Liked Songs, Recently Played, Trending Now, and Refresh.
+- Persistent liked tracks and recently played tracks, with a Liked tab in Library and Liked Songs shelf on Home.
+- Search: debounce with 15-second timeout, genre chips/recents submission, query-change reset, stale-result guard, and offline error state with Retry.
+- Offline downloads with quality ceiling applied to resolution, Downloads tab showing storage used, progress %, failed state, Retry, Cancel, and Remove; saved tracks play offline from local files.
+- Playback tweaks: skip silence, speed 0.5x–2.0x, equalizer presets, audio quality ceiling, sleep timer (15/30/45/60 min) with persisted end time and remaining-time display; tweaks re-apply on player ready and audio-session changes.
+- Synced lyrics from multiple providers when timestamps are available, plus plain untimed lyrics rendering.
+- Editable profile name/photo and time-aware Home greeting.
+- Runtime notification permission request on Android 13+ when playback starts.
+- Settings top tabs (General / Developer & Support) with saved tab state, choice dialogs, developer credit, support link, and attribution.
+- Dark-first emerald/teal design system with mint/aqua accent (`#7DE8D2`), glass cards/dialogs, iOS-style navigation motion, persistent predictive-back disabled, and logo-based launcher icon.
+
+### Fixed
+
+- Liked tracks were previously in-memory only; they are now persisted in DataStore and survive force-stop/relaunch.
+- Sleep timer was not persisted; it now stores an absolute end timestamp, restores remaining minutes after restart, and clears itself on expiry.
+- Queue play-all, move, remove, and play-next actions were missing or not applied by the provider; added serialized queue operations and play-generation race guards in the playback controller.
+- Search could show stale results from earlier queries and had no timeout; query changes now clear results immediately and older responses are ignored.
+- Equalizer, playback speed, and skip-silence could be lost on audio-session change or player ready; they are now re-applied.
+- Dead/no-op controls were fixed or removed: Home header bell replaced with Refresh; Detail MoreHoriz removed and replaced by external-open plus per-track Play next / Add to queue; Queue rows gained a working actions menu.
+- Plain untimed lyrics no longer attempt fake syncing/auto-scroll.
+- Downloads UI now exposes real progress, failure, retry, cancel, and remove instead of a static list.
+- Settings tab selection is saved across recomposition; misleading captions for equalizer/quality/sleep timer were corrected.
+- Fixed small touch targets on interactive icon buttons (48 dp) and added content descriptions.
+- Moved the YouTube web client API key out of tracked source into build-time `BuildConfig.BITCHORD_GOOGLE_API_KEY`, loaded from ignored `local.properties` (`BITCHORD_GOOGLE_API_KEY`) so no key literal is committed.
+
+### UI/UX Changes
+
+- Redesigned Now Playing: rounded-square cover scaling with viewport, title/artist with persisted Like, seek bar with times, transport controls, and bottom-anchored Up next pill; header actions for Download, Lyrics, Sleep timer, and Queue.
+- Home hero changed from a single full-width card to a centered card-deck pager: active card ~60% screen width (clamped 220–248 dp), both neighbours peeking with 0.90 scale / 0.60 alpha, header outside cards, cover without overlapping badge, consistent two-line titles, tap neighbour to snap, and compact mint page indicator dots.
+- Search results layout includes Top result card and tabbed filters; Library uses Playlists / Liked / Artists / Albums / Downloads tabs with clear empty/error/offline states.
+- Dark glass cards, dialogs, bottom chrome scrim, and bottom navigation with animated pill/icon scale; skeletons and fades respect the system animation setting.
+- Mini-player shows buffering/playing state with a 48 dp play/pause control and Next button.
+- Profile photo/name card in Settings and time-aware greeting on Home.
+
+### Known Issues
+
+- Beta software: incomplete features, bugs, crashes, and local data resets are possible.
+- Only YouTube Music is supported; provider changes can break playback, metadata, lyrics, or artwork.
+- Debug APK only; no production signing or store release.
+- Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: Not yet fully tested.
+- Last.fm genre-locked auto queue with a real API key: Not yet fully tested (logic covered by unit tests).
+- Download retry/cancel under failing networks and search 15-second timeout under slow networks: Not yet fully tested.
+- Real-device testing is limited; primary verification is on an Android 13 x86_64 emulator.
+- Home hero carousel is swipe/tap only (no auto-advance) and falls back to a single-track card when the provider returns no playlist recommendations.
+- 7 lint warnings remain (mostly Gradle version-catalog suggestions); 0 lint errors.
+- Some BitChord features are not wired into the UI: crossfade/Automix, Hi-Res module sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, listen together.
