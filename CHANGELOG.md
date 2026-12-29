@@ -20,7 +20,8 @@ Seventh public beta pre-release. App version: `0.1.0` (`versionCode 7`); release
 ### Verification
 
 - `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:provider:ytmusic:testDebugUnitTest` pass; 19 unit tests green (`HomePersonalizerTest` 4, `PlaylistLinkTest` 4, `UpdateVersionTest` 5, `InnerTubeParsersTest` 6).
-- Live verification on Android 13 x86_64 emulator planned against `v0.1.0-beta.7` with an older beta installed.
+- Live on Android 13 x86_64 emulator with an older build (`v0.1.0-beta.5`, `versionCode 5`) against published `v0.1.0-beta.7`: startup dialog appears over Home with `Update tersedia` (`Terpasang: v0.1.0-beta.5`, `Terbaru: v0.1.0-beta.7`), `Update nanti` dismisses to Home, and `Update sekarang` downloads the APK with progress then opens Android's install-unknown-apps permission flow. No fatal exception in logcat.
+- Live website `https://aeroomusic.kanaeldev.dpdns.org/` and GitHub pre-release serve `v0.1.0-beta.7`; APK size 33,802,351 bytes, SHA-256 `275b3b13ea790422024782b34a500d282c28b0eaf9b6fbbebf83b5188ec9a5ec`.
 
 ## [0.1.0-beta.6] - 2026-12-29
 
