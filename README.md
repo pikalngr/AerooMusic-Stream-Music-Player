@@ -98,10 +98,6 @@ adb install -r AerooMusic-v0.1.0-beta.1-debug.apk
 - Optional: a Last.fm API key configured in the build for genre-tagged auto queue. Without it, the app uses the "Auto mix" fallback.
 - The app requests notification permission on Android 13+ when it starts playback (foreground playback notification). It does not request sensitive permissions beyond network/storage/notification needs declared in the manifest.
 
-### Source code
-
-Application source code is not distributed in this repository; only the showcase documentation, screenshots, and release artifact are published here.
-
 ## Verification Status
 
 Verified on Android 13 x86_64 emulator (`farm01`, AVD, 1080x2340) with debug builds from 2026-12-29:
