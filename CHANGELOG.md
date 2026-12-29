@@ -2,6 +2,26 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.2] - 2026-12-29
+
+Second public beta pre-release. App version: `0.1.0` (`versionCode 2`); release tag: `v0.1.0-beta.2`; channel: Beta (Pre-release).
+
+### New Features
+
+- In-app update: automatic check once after onboarding and manual check via Settings -> General -> Updates ("Cek"), showing installed version vs latest GitHub release tag and release notes.
+- Update download with progress bar into app-private `files/updates/`, APK header/size validation, and install handoff through the system package installer using FileProvider (`REQUEST_INSTALL_PACKAGES` + unknown-sources permission flow).
+- GitHub Releases lookup uses the API first and falls back to the public `releases.atom` feed when the API is rate-limited; semantic version comparison handles `vX.Y.Z-beta.N` and stable tags.
+- Settings Updates card visible on the General tab with status states: idle, checking, up to date, available, downloading, ready to install, error.
+
+### Fixed
+
+- None in this release; base functionality matches `v0.1.0-beta.1`.
+
+### Verification
+
+- `:app:assembleDebug` and `:app:testDebugUnitTest` pass; `UpdateVersionTest` 5/5 green.
+- Live on Android 13 x86_64 emulator: Settings -> Updates shows `v0.1.0-beta.2`, auto-check and manual check report "Kamu sudah pakai versi terbaru" against GitHub release `v0.1.0-beta.2`.
+
 ## [0.1.0-beta.1] - 2026-12-29
 
 First public beta pre-release. App version: `0.1.0` (`versionCode 1`); release tag: `v0.1.0-beta.1`; channel: Beta (Pre-release).
