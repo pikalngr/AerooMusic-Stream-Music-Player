@@ -2,6 +2,26 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.7] - 2026-12-29
+
+Seventh public beta pre-release. App version: `0.1.0` (`versionCode 7`); release tag: `v0.1.0-beta.7`; channel: Beta (Pre-release).
+
+### New Features
+
+- **Startup update notification**: when a newer AerooMusic beta is available as the app opens, a global update dialog appears with two clear choices: **Update sekarang** (downloads the APK and opens the system installer flow immediately) and **Update nanti** (dismisses the prompt; the update stays available from Settings -> General -> Updates).
+- **Update now flow**: after download completes, the app proceeds to the install step automatically (requesting the install-packages permission if needed).
+- Update prompt is rendered globally above the main app, so it can appear from any screen at launch; manual update checks in Settings continue to work as before.
+
+### Changed
+
+- Automatic update check at startup now surfaces the update dialog instead of only marking a pending update in Settings.
+- Manual **Update sekarang** action starts download with auto-install; Settings still offers the existing download/install controls and release notes.
+
+### Verification
+
+- `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:provider:ytmusic:testDebugUnitTest` pass; 19 unit tests green (`HomePersonalizerTest` 4, `PlaylistLinkTest` 4, `UpdateVersionTest` 5, `InnerTubeParsersTest` 6).
+- Live verification on Android 13 x86_64 emulator planned against `v0.1.0-beta.7` with an older beta installed.
+
 ## [0.1.0-beta.6] - 2026-12-29
 
 Sixth public beta pre-release. App version: `0.1.0` (`versionCode 6`); release tag: `v0.1.0-beta.6`; channel: Beta (Pre-release).
