@@ -2,6 +2,25 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.5] - 2026-12-29
+
+Fifth public beta pre-release. App version: `0.1.0` (`versionCode 5`); release tag: `v0.1.0-beta.5`; channel: Beta (Pre-release).
+
+### New Features
+
+- **Trending Now from YouTube Music charts**: Home's Trending Now section is now populated from `FEmusic_charts` and the local **Trending 20 Indonesia** chart instead of a slice of Home shelves. Chart order is preserved.
+
+### Fixed
+
+- **Saran Untukmu no longer falls back to unrelated Trending tracks**: when taste enrichment returns nothing or times out, the section is hidden instead of showing generic trending songs that do not match the user's favorite artists.
+- Personalization now runs favorite-artist searches (up to 3 artists) and seed radios (up to 3 taste seeds) concurrently with per-query 18-second timeouts, keeping partial results instead of discarding all requests on a single timeout. Seeds are prioritized by favorite-artist weight.
+- Home Trending ordering is no longer re-ranked by favorite artist; the real chart order is kept.
+
+### Verification
+
+- `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:provider:ytmusic:testDebugUnitTest` pass; 19 unit tests green (`HomePersonalizerTest` 4, `PlaylistLinkTest` 4, `UpdateVersionTest` 5, `InnerTubeParsersTest` 6).
+- Live on Android 13 x86_64 emulator: Home shows real YouTube Music **Trending 20 Indonesia** chart rows (Perceraian Lara, Rindu Tapi Jauh, SATU RASA CINTA, Salah, Kita Lewati Berdua, etc.) and Saran Untukmu cards matched to the taste summary (Bernadya, Nadin Amizah, Tulus); no FATAL EXCEPTION in logcat.
+
 ## [0.1.0-beta.4] - 2026-12-29
 
 Fourth public beta pre-release. App version: `0.1.0` (`versionCode 4`); release tag: `v0.1.0-beta.4`; channel: Beta (Pre-release).

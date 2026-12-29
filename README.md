@@ -3,11 +3,11 @@
 AerooMusic is an Android music streaming application currently in beta development.
 
 <p align="center">
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.4/AerooMusic-v0.1.0-beta.4-debug.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.4-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.4 APK" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.5/AerooMusic-v0.1.0-beta.5-debug.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.5-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.5 APK" height="44">
   </a>
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.4">
-    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.4-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.4 release notes" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.5">
+    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.5-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.5 release notes" height="44">
   </a>
   <a href="https://saweria.co/pikalngr">
     <img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20Saweria-Donasi%20Sukarela-FF7A6B?style=for-the-badge&labelColor=0B1F1B" alt="Support AerooMusic via Saweria" height="44">
@@ -19,11 +19,11 @@ AerooMusic is an Android music streaming application currently in beta developme
 
 **Website:** [https://aeroomusic.kanaeldev.dpdns.org/](https://aeroomusic.kanaeldev.dpdns.org/)
 
-**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.4-debug.apk (33.8 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.4/AerooMusic-v0.1.0-beta.4-debug.apk)
+**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.5-debug.apk (33.8 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.5/AerooMusic-v0.1.0-beta.5-debug.apk)
 
 **Support the developer:** [Donate via Saweria](https://saweria.co/pikalngr)
 
-This repository is the public showcase and release page for the **v0.1.0-beta.4** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
+This repository is the public showcase and release page for the **v0.1.0-beta.5** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
 ## Beta Disclaimer
 
@@ -38,18 +38,18 @@ This repository is the public showcase and release page for the **v0.1.0-beta.4*
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.0-beta.4` |
-| App version (`versionName` / `versionCode`) | `0.1.0` / `4` |
-| Release label / tag | `v0.1.0-beta.4` |
+| Version | `0.1.0-beta.5` |
+| App version (`versionName` / `versionCode`) | `0.1.0` / `5` |
+| Release label / tag | `v0.1.0-beta.5` |
 | Release channel | Beta (Pre-release) |
 | Status | Beta — Under Active Development |
 | Stability | Not guaranteed for production |
 
-The beta build uses project version `0.1.0` (`versionCode = 4`). The release asset is a **debug** APK and is not a production-signed build.
+The beta build uses project version `0.1.0` (`versionCode = 5`). The release asset is a **debug** APK and is not a production-signed build.
 
 ## Screenshots
 
-Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the `v0.1.0-beta.4` debug build.
+Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the `v0.1.0-beta.5` debug build.
 
 | Home — hero playlist card deck | Now Playing |
 | --- | --- |
@@ -77,7 +77,7 @@ Only YouTube Music is integrated as a real metadata and audio streaming source. 
 - **Auto queue**: genre-locked queue using Last.fm tags/similarity when an API key is configured, with a YouTube Music radio + same-artist fallback ("Auto mix") when Last.fm tags/key are unavailable.
 - **Queue controls**: play all from playlist/album/artist detail, play next, move up/down, remove from queue, add to queue, clear queue, and manual skip.
 - **Home hero card deck**: swipeable playlist recommendations from YouTube Music home shelves (up to 8 cards, with additional home shelves when fewer than 8 are found). Centered active card, peeking neighbours, page dots, tap neighbour to snap, tap active card to open playlist detail. Falls back to the single-track hero card only when no playlist recommendations are returned.
-- **Home shelves**: Continue Listening (recent tracks), Liked Songs, Recently Played, Trending Now, and a working Refresh action.
+- **Home shelves**: Continue Listening (recent tracks), Liked Songs, Recently Played, **Trending Now** from the YouTube Music chart (Trending 20 Indonesia via `FEmusic_charts`, chart order preserved), and a working Refresh action.
 - **Now Playing**: rounded-square cover, title/artist, persisted Like toggle, seek bar with times, transport controls, and header actions for Download, Lyrics, Sleep timer, and Queue.
 - **Lyrics**: synced line view with active-line highlight and auto-scroll when the provider supplies timestamps; plain untimed lyrics are rendered as a readable list.
 - **Offline downloads**: download from Now Playing or track rows in Detail using the selected quality ceiling; saved under app storage with a metadata index. Library **Downloads** shows total size, progress %, failed state, Retry, Cancel while active, Remove, and offline playback of saved files.
@@ -88,7 +88,7 @@ Only YouTube Music is integrated as a real metadata and audio streaming source. 
 - **Profile**: editable display name and profile photo stored locally; Home greeting is time-aware.
 - **User playlists**: create your own playlists from Library -> Playlists (name + optional description), add songs from the overflow menu on any detail track row or the PlaylistAdd button on Now Playing (or create a new playlist on the spot), remove songs, and delete playlists. Stored on-device and persisted across restarts.
 - **Spotify/YouTube Music playlist import**: paste a public Spotify playlist URL (`open.spotify.com/playlist/...`, `spotify:playlist:...`) or YouTube Music playlist URL/ID into the **Impor link** dialog; Spotify tracks are matched against YouTube Music search in parallel (up to 300 tracks, unmatched count reported), YouTube Music playlists import directly; progress, status, and errors shown in the modal.
-- **Personalized Home**: builds a taste profile from Liked songs, listening history, and your playlists (each source can be toggled) and ranks Home recommendations accordingly. Home shows generated **Made For You** / **Mix: <artist>** hero cards, a **Saran Untukmu** row, and a taste summary chip; a tune modal in the Home header switches personalization on/off, selects sources, and picks **Familiar / Seimbang / Jelajah** discovery mode. Preferences persist on-device and Home refreshes softly on changes.
+- **Personalized Home**: builds a taste profile from Liked songs, listening history, and your playlists (each source can be toggled) and ranks Home recommendations accordingly. Home shows generated **Made For You** / **Mix: <artist>** hero cards, a **Saran Untukmu** row (only artist-matched or seed-radio tracks; hidden when no relevant candidates are available ? never generic Trending fallback), and a taste summary chip; a tune modal in the Home header switches personalization on/off, selects sources, and picks **Familiar / Seimbang / Jelajah** discovery mode. Preferences persist on-device and Home refreshes softly on changes.
 - **In-app update**: checks GitHub Releases automatically once after onboarding and manually from Settings -> General -> Updates; shows installed vs latest version and release notes, downloads the APK with progress, and opens the system installer via FileProvider (falls back to the public `releases.atom` feed when the GitHub API is rate-limited).
 - **Settings tabs**: General and Developer & Support, including developer credit (KanaeL Dev), Saweria support link, and attribution.
 - **Logo**: user-provided AerooMusic artwork used for the launcher icon and in-app logo.
@@ -102,13 +102,13 @@ Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, H
 
 Beta builds are distributed as **debug APKs** attached to GitHub Releases (the APK is not committed to this repository):
 
-- **Direct download:** [AerooMusic-v0.1.0-beta.4-debug.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.4/AerooMusic-v0.1.0-beta.4-debug.apk) (debug build, 33.8 MB).
-- Go to the repository's **Releases** page and download the latest pre-release asset for `v0.1.0-beta.4` (`AerooMusic-v0.1.0-beta.4-debug.apk`).
+- **Direct download:** [AerooMusic-v0.1.0-beta.5-debug.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.5/AerooMusic-v0.1.0-beta.5-debug.apk) (debug build, 33.8 MB).
+- Go to the repository's **Releases** page and download the latest pre-release asset for `v0.1.0-beta.5` (`AerooMusic-v0.1.0-beta.5-debug.apk`).
 - On a device, allow installation from the source used to download the file, then install the APK.
 - Or install over ADB:
 
 ```bash
-adb install -r AerooMusic-v0.1.0-beta.4-debug.apk
+adb install -r AerooMusic-v0.1.0-beta.5-debug.apk
 ```
 
 - This is a debug build: it uses the Android debug signing key, is not production-signed, and is intended for testing only.
@@ -146,12 +146,12 @@ Not yet verified live / known test gaps:
 
 - Beta software: crashes, incomplete flows, and data resets are possible.
 - Only YouTube Music is supported. Music availability, playback URLs, metadata, lyrics, and artwork can break or change when the upstream provider changes.
-- `v0.1.0-beta.4` ships as a debug APK only; there is no production-signed release.
+- `v0.1.0-beta.5` ships as a debug APK only; there is no production-signed release.
 - Real-device lock-screen/screen-off/headset behavior is **Not yet fully tested**.
 - Last.fm genre-locked queue with a real API key is **Not yet fully tested**.
 - Download retry/cancel under failing networks and the 15-second search timeout under slow networks are **Not yet fully tested**.
 - Playlist recommendations on Home come from YouTube Music shelves; if none are returned, the hero falls back to the single-track card.
-- Personalized Home suggestions rely on YouTube Music search/radio results for your taste profile; if enrichment fails or times out, Home falls back to the standard feed.
+- Personalized Home suggestions rely on YouTube Music search/radio results for your taste profile; if enrichment fails or times out, Saran Untukmu is hidden and Home keeps the standard feed. Trending Now depends on the YouTube Music charts page; if it cannot be loaded, the section is omitted.
 - The Home hero carousel does not auto-advance; it is swipe/tap only.
 - The build contains some lint warnings (7, mostly Gradle version-catalog suggestions); none are build errors.
 - Real physical-device testing is limited; the primary test target is an Android 13 x86_64 emulator.
@@ -162,7 +162,7 @@ Not yet verified live / known test gaps:
 Report bugs and feedback via GitHub Issues on this repository. Please include:
 
 - Device model and Android version.
-- AerooMusic version/tag (`v0.1.0-beta.4`) and build type (debug).
+- AerooMusic version/tag (`v0.1.0-beta.5`) and build type (debug).
 - Clear reproduction steps and what you expected vs. what happened.
 - Relevant logcat lines or screenshots if available.
 - Do **not** include API keys, tokens, passwords, or personal data.
@@ -194,4 +194,4 @@ Third-party components and data sources retain their own licenses, terms, and at
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.4`.
+See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.5`.
