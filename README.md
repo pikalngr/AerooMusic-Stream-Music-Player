@@ -9,9 +9,14 @@ AerooMusic is an Android music streaming application currently in beta developme
   <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.1">
     <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.1-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.1 release notes" height="44">
   </a>
+  <a href="https://saweria.co/pikalngr">
+    <img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20Saweria-Donasi%20Sukarela-FF7A6B?style=for-the-badge&labelColor=0B1F1B" alt="Support AerooMusic via Saweria" height="44">
+  </a>
 </p>
 
 **Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.1-debug.apk (34.4 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.1/AerooMusic-v0.1.0-beta.1-debug.apk)
+
+**Support the developer:** [Donate via Saweria](https://saweria.co/pikalngr)
 
 This repository is the public showcase and release page for the **v0.1.0-beta.1** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
@@ -153,6 +158,16 @@ Report bugs and feedback via GitHub Issues on this repository. Please include:
 - Do **not** include API keys, tokens, passwords, or personal data.
 
 This is a beta project; reports help prioritise fixes.
+
+## Support & Donation
+
+AerooMusic is free to download and use. If you find it useful, you can support the developer (KanaeL Dev) with an optional donation via **Saweria**:
+
+- **Saweria:** [https://saweria.co/pikalngr](https://saweria.co/pikalngr)
+- **In-app:** Settings → Developer & Support → Saweria
+- **Website:** [aeroomusic.kanaeldev.dpdns.org](https://aeroomusic.kanaeldev.dpdns.org/#dukung)
+
+Donations are voluntary and do not unlock extra features or change the beta build.
 
 ## License
 
