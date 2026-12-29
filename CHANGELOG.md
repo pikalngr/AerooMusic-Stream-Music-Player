@@ -2,6 +2,28 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.3] - 2026-12-29
+
+Third public beta pre-release. App version: `0.1.0` (`versionCode 3`); release tag: `v0.1.0-beta.3`; channel: Beta (Pre-release).
+
+### New Features
+
+- User playlists: create local playlists (title + optional description) from Library -> Playlists -> "Buat playlist", persisted on-device in DataStore (`user_playlists_json`).
+- Add to playlist: overflow menu "Add to playlist" on every song row in detail screens and a PlaylistAdd button on Now Playing; picker dialog lists local playlists and offers creating a new one with the pending track.
+- Playlist management: local playlist detail with play/shuffle, per-track "Remove from playlist", and delete playlist from the top bar.
+- Import modal ("Impor link") supporting public Spotify playlists (`open.spotify.com/playlist/...`, `spotify:playlist:...`, localized intl URLs) and YouTube Music playlists (`music.youtube.com/playlist?list=...`, `youtube.com/watch?...&list=...`, raw `PL`/`OLAK`/`RD`/`LL` IDs).
+- Spotify import reads playlist metadata/tracks through BitChord's Spotify embed importer and matches each track against YouTube Music search in parallel (up to 300 tracks, title/artist scoring, unmatched count displayed). YouTube Music import uses the provider's playlist detail (title, description, cover, tracks).
+- Import dialog shows progress, current status, and clear errors; a successful import opens the new playlist automatically.
+
+### Verification
+
+- `:app:assembleDebug` and `:app:testDebugUnitTest` pass; 9/9 unit tests green (`PlaylistLinkTest` 4 + `UpdateVersionTest` 5).
+- Android 13 x86_64 emulator: create playlist "Drive", add a track from detail overflow -> 1 song, delete button present; invalid link error shown; live import of Spotify "Today's Top Hits" matched 49/50 tracks and YouTube Music "Top 50 Global" imported 50 tracks; no fatal exceptions.
+
+### Fixed
+
+- None in this release.
+
 ## [0.1.0-beta.2] - 2026-12-29
 
 Second public beta pre-release. App version: `0.1.0` (`versionCode 2`); release tag: `v0.1.0-beta.2`; channel: Beta (Pre-release).

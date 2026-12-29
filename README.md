@@ -3,11 +3,11 @@
 AerooMusic is an Android music streaming application currently in beta development.
 
 <p align="center">
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.2/AerooMusic-v0.1.0-beta.2-debug.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.2-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.2 APK" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.3/AerooMusic-v0.1.0-beta.3-debug.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.3-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.3 APK" height="44">
   </a>
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.2">
-    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.2-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.2 release notes" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.3">
+    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.3-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.3 release notes" height="44">
   </a>
   <a href="https://saweria.co/pikalngr">
     <img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20Saweria-Donasi%20Sukarela-FF7A6B?style=for-the-badge&labelColor=0B1F1B" alt="Support AerooMusic via Saweria" height="44">
@@ -19,11 +19,11 @@ AerooMusic is an Android music streaming application currently in beta developme
 
 **Website:** [https://aeroomusic.kanaeldev.dpdns.org/](https://aeroomusic.kanaeldev.dpdns.org/)
 
-**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.2-debug.apk (33.7 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.2/AerooMusic-v0.1.0-beta.2-debug.apk)
+**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.3-debug.apk (33.7 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.3/AerooMusic-v0.1.0-beta.3-debug.apk)
 
 **Support the developer:** [Donate via Saweria](https://saweria.co/pikalngr)
 
-This repository is the public showcase and release page for the **v0.1.0-beta.2** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
+This repository is the public showcase and release page for the **v0.1.0-beta.3** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
 ## Beta Disclaimer
 
@@ -38,18 +38,18 @@ This repository is the public showcase and release page for the **v0.1.0-beta.2*
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.0-beta.2` |
-| App version (`versionName` / `versionCode`) | `0.1.0` / `2` |
-| Release label / tag | `v0.1.0-beta.2` |
+| Version | `0.1.0-beta.3` |
+| App version (`versionName` / `versionCode`) | `0.1.0` / `3` |
+| Release label / tag | `v0.1.0-beta.3` |
 | Release channel | Beta (Pre-release) |
 | Status | Beta — Under Active Development |
 | Stability | Not guaranteed for production |
 
-The beta build uses project version `0.1.0` (`versionCode = 2`). The release asset is a **debug** APK and is not a production-signed build.
+The beta build uses project version `0.1.0` (`versionCode = 3`). The release asset is a **debug** APK and is not a production-signed build.
 
 ## Screenshots
 
-Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the `v0.1.0-beta.2` debug build.
+Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the `v0.1.0-beta.3` debug build.
 
 | Home — hero playlist card deck | Now Playing |
 | --- | --- |
@@ -86,6 +86,8 @@ Only YouTube Music is integrated as a real metadata and audio streaming source. 
 - **Playback tweaks** (Settings): skip silence, playback speed 0.5x–2.0x, equalizer presets, audio quality ceiling (Low 64 / Normal 128 / High 256 kbps / Best available; applies to streams and downloads), and sleep timer (15/30/45/60 min) with persisted remaining time across restarts.
 - **Appearance & motion**: dark-first emerald/teal palette with mint/aqua accent (`#7DE8D2`), dynamic cover colors, animations toggle, iOS-style horizontal navigation transitions, frosted dark glass cards/dialogs, and system predictive-back preview disabled. Animations respect the system animation scale.
 - **Profile**: editable display name and profile photo stored locally; Home greeting is time-aware.
+- **User playlists**: create your own playlists from Library -> Playlists (name + optional description), add songs from the overflow menu on any detail track row or the PlaylistAdd button on Now Playing (or create a new playlist on the spot), remove songs, and delete playlists. Stored on-device and persisted across restarts.
+- **Spotify/YouTube Music playlist import**: paste a public Spotify playlist URL (`open.spotify.com/playlist/...`, `spotify:playlist:...`) or YouTube Music playlist URL/ID into the **Impor link** dialog; Spotify tracks are matched against YouTube Music search in parallel (up to 300 tracks, unmatched count reported), YouTube Music playlists import directly; progress, status, and errors shown in the modal.
 - **In-app update**: checks GitHub Releases automatically once after onboarding and manually from Settings -> General -> Updates; shows installed vs latest version and release notes, downloads the APK with progress, and opens the system installer via FileProvider (falls back to the public `releases.atom` feed when the GitHub API is rate-limited).
 - **Settings tabs**: General and Developer & Support, including developer credit (KanaeL Dev), Saweria support link, and attribution.
 - **Logo**: user-provided AerooMusic artwork used for the launcher icon and in-app logo.
@@ -99,13 +101,13 @@ Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, H
 
 Beta builds are distributed as **debug APKs** attached to GitHub Releases (the APK is not committed to this repository):
 
-- **Direct download:** [AerooMusic-v0.1.0-beta.2-debug.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.2/AerooMusic-v0.1.0-beta.2-debug.apk) (debug build, 33.7 MB).
-- Go to the repository's **Releases** page and download the latest pre-release asset for `v0.1.0-beta.2` (`AerooMusic-v0.1.0-beta.2-debug.apk`).
+- **Direct download:** [AerooMusic-v0.1.0-beta.3-debug.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.3/AerooMusic-v0.1.0-beta.3-debug.apk) (debug build, 33.7 MB).
+- Go to the repository's **Releases** page and download the latest pre-release asset for `v0.1.0-beta.3` (`AerooMusic-v0.1.0-beta.3-debug.apk`).
 - On a device, allow installation from the source used to download the file, then install the APK.
 - Or install over ADB:
 
 ```bash
-adb install -r AerooMusic-v0.1.0-beta.2-debug.apk
+adb install -r AerooMusic-v0.1.0-beta.3-debug.apk
 ```
 
 - This is a debug build: it uses the Android debug signing key, is not production-signed, and is intended for testing only.
@@ -143,7 +145,7 @@ Not yet verified live / known test gaps:
 
 - Beta software: crashes, incomplete flows, and data resets are possible.
 - Only YouTube Music is supported. Music availability, playback URLs, metadata, lyrics, and artwork can break or change when the upstream provider changes.
-- `v0.1.0-beta.2` ships as a debug APK only; there is no production-signed release.
+- `v0.1.0-beta.3` ships as a debug APK only; there is no production-signed release.
 - Real-device lock-screen/screen-off/headset behavior is **Not yet fully tested**.
 - Last.fm genre-locked queue with a real API key is **Not yet fully tested**.
 - Download retry/cancel under failing networks and the 15-second search timeout under slow networks are **Not yet fully tested**.
@@ -158,7 +160,7 @@ Not yet verified live / known test gaps:
 Report bugs and feedback via GitHub Issues on this repository. Please include:
 
 - Device model and Android version.
-- AerooMusic version/tag (`v0.1.0-beta.2`) and build type (debug).
+- AerooMusic version/tag (`v0.1.0-beta.3`) and build type (debug).
 - Clear reproduction steps and what you expected vs. what happened.
 - Relevant logcat lines or screenshots if available.
 - Do **not** include API keys, tokens, passwords, or personal data.
@@ -190,4 +192,4 @@ Third-party components and data sources retain their own licenses, terms, and at
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.2`.
+See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.3`.
