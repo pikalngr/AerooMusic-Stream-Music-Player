@@ -2,6 +2,29 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.4] - 2026-12-29
+
+Fourth public beta pre-release. App version: `0.1.0` (`versionCode 4`); release tag: `v0.1.0-beta.4`; channel: Beta (Pre-release).
+
+### New Features
+
+- Personalized Home recommendations built from a local taste profile: Liked songs (weight 3), listening history (weight 2), and own playlists (weight 1); each source can be toggled independently.
+- Generated **Made For You** mix and **Mix: <favorite artist>** playlist cards in the Home hero deck; each opens a full local detail playlist and can be played like any playlist.
+- New **Saran Untukmu** section with taste summary line (e.g. "Karena kamu suka Bernadya, Nadin Amizah, Tulus"), plus taste chip under the hero.
+- Discovery modes: **Familiar** (favorite artists first), **Seimbang** (alternating familiar and discovery), **Jelajah** (discovery-first).
+- Tune icon in the Home header / "Atur" actions opens **Atur saran musikmu** modal with personalization toggle, source toggles, and mode selector; settings persisted in DataStore.
+- Soft Home refresh on personalization changes, likes, playlist mutations, and import; safe fallback to the normal feed on network failure or timeout.
+- Home playlist recommendations and Trending are re-ranked to favor favorite artists.
+
+### Fixed
+
+- None in this release; base functionality from `v0.1.0-beta.3` (playlists and link import) is unchanged.
+
+### Verification
+
+- `:app:assembleDebug` and `:app:testDebugUnitTest` pass; unit tests 12/12 green (`HomePersonalizerTest` 3, `PlaylistLinkTest` 4, `UpdateVersionTest` 5).
+- Live on Android 13 x86_64 emulator: Home showed Made For You + Mix: Bernadya hero cards, taste chip, and Saran Untukmu row; tune modal rendered all toggles and modes; switching to Jelajah changed suggestions after reload; opening Made For You showed a 30-song detail page; no FATAL EXCEPTION in logcat.
+
 ## [0.1.0-beta.3] - 2026-12-29
 
 Third public beta pre-release. App version: `0.1.0` (`versionCode 3`); release tag: `v0.1.0-beta.3`; channel: Beta (Pre-release).
