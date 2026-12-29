@@ -2,6 +2,17 @@
 
 AerooMusic is an Android music streaming application currently in beta development.
 
+<p align="center">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.1/AerooMusic-v0.1.0-beta.1-debug.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.1-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.1 APK" height="44">
+  </a>
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.1">
+    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.1-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.1 release notes" height="44">
+  </a>
+</p>
+
+**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.1-debug.apk (34.4 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.1/AerooMusic-v0.1.0-beta.1-debug.apk)
+
 This repository is the public showcase and release page for the **v0.1.0-beta.1** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
 ## Beta Disclaimer
@@ -77,6 +88,7 @@ Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, H
 
 Beta builds are distributed as **debug APKs** attached to GitHub Releases (the APK is not committed to this repository):
 
+- **Direct download:** [AerooMusic-v0.1.0-beta.1-debug.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.1/AerooMusic-v0.1.0-beta.1-debug.apk) (debug build, 34.4 MB).
 - Go to the repository's **Releases** page and download the latest pre-release asset for `v0.1.0-beta.1` (`AerooMusic-v0.1.0-beta.1-debug.apk`).
 - On a device, allow installation from the source used to download the file, then install the APK.
 - Or install over ADB:
