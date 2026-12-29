@@ -12,7 +12,12 @@ AerooMusic is an Android music streaming application currently in beta developme
   <a href="https://saweria.co/pikalngr">
     <img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20Saweria-Donasi%20Sukarela-FF7A6B?style=for-the-badge&labelColor=0B1F1B" alt="Support AerooMusic via Saweria" height="44">
   </a>
+  <a href="https://aeroomusic.kanaeldev.dpdns.org/">
+    <img src="https://img.shields.io/badge/Website-aeroomusic.kanaeldev.dpdns.org-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=googlechrome&logoColor=7DE8D2" alt="AerooMusic website" height="44">
+  </a>
 </p>
+
+**Website:** [https://aeroomusic.kanaeldev.dpdns.org/](https://aeroomusic.kanaeldev.dpdns.org/)
 
 **Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.1-debug.apk (34.4 MB)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.1/AerooMusic-v0.1.0-beta.1-debug.apk)
 
