@@ -2,7 +2,7 @@
 
 AerooMusic is an Android music streaming application currently in beta development.
 
-This repository hosts the **v0.1.0-beta.1** beta release of AerooMusic, an early build intended for testing and feedback. The release is a pre-release and is not intended for production use.
+This repository is the public showcase and release page for the **v0.1.0-beta.1** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release asset. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
 ## Beta Disclaimer
 
@@ -24,7 +24,27 @@ This repository hosts the **v0.1.0-beta.1** beta release of AerooMusic, an early
 | Status | Beta — Under Active Development |
 | Stability | Not guaranteed for production |
 
-This beta is built from the real project configuration in `app/build.gradle.kts` (`versionName = "0.1.0"`, `versionCode = 1`). The release asset is a **debug** APK and is not a production-signed build.
+The beta build uses project version `0.1.0` (`versionCode = 1`). The release asset is a **debug** APK and is not a production-signed build.
+
+## Screenshots
+
+Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the `v0.1.0-beta.1` debug build.
+
+| Home — hero playlist card deck | Now Playing |
+| --- | --- |
+| <img src="docs/screenshots/home-card-deck.jpg" width="340" alt="Home screen with swipeable playlist card deck"> | <img src="docs/screenshots/now-playing.jpg" width="340" alt="Now Playing screen"> |
+
+| Playlist Detail | Search Results |
+| --- | --- |
+| <img src="docs/screenshots/playlist-detail.jpg" width="340" alt="Playlist detail with play and shuffle actions"> | <img src="docs/screenshots/search-results.jpg" width="340" alt="Search results for Tulus"> |
+
+| Library — Downloads | Queue |
+| --- | --- |
+| <img src="docs/screenshots/library-downloads.jpg" width="340" alt="Library downloads tab with storage usage"> | <img src="docs/screenshots/queue.jpg" width="340" alt="Queue screen with coming up list"> |
+
+| Lyrics | Settings — Playback |
+| --- | --- |
+| <img src="docs/screenshots/lyrics.jpg" width="340" alt="Lyrics screen"> | <img src="docs/screenshots/settings-playback.jpg" width="340" alt="Playback settings including equalizer, audio quality, and sleep timer"> |
 
 ## Features
 
@@ -35,10 +55,10 @@ Only YouTube Music is integrated as a real metadata and audio streaming source. 
 - **Playback**: Media3 `MediaSessionService` background playback with play/pause, previous/next, seek, shuffle, repeat (off/all/one), queue, and media-session controls.
 - **Auto queue**: genre-locked queue using Last.fm tags/similarity when an API key is configured, with a YouTube Music radio + same-artist fallback ("Auto mix") when Last.fm tags/key are unavailable.
 - **Queue controls**: play all from playlist/album/artist detail, play next, move up/down, remove from queue, add to queue, clear queue, and manual skip.
-- **Home hero card deck**: swipeable playlist recommendations from YouTube Music home shelves (up to 8 cards, with `FEmusic_explore` / `FEmusic_new_releases` supplements when fewer than 8 are found). Centered active card, peeking neighbours, page dots, tap neighbour to snap, tap active card to open playlist detail. Falls back to the single-track hero card only when no playlist recommendations are returned.
+- **Home hero card deck**: swipeable playlist recommendations from YouTube Music home shelves (up to 8 cards, with additional home shelves when fewer than 8 are found). Centered active card, peeking neighbours, page dots, tap neighbour to snap, tap active card to open playlist detail. Falls back to the single-track hero card only when no playlist recommendations are returned.
 - **Home shelves**: Continue Listening (recent tracks), Liked Songs, Recently Played, Trending Now, and a working Refresh action.
 - **Now Playing**: rounded-square cover, title/artist, persisted Like toggle, seek bar with times, transport controls, and header actions for Download, Lyrics, Sleep timer, and Queue.
-- **Lyrics**: synced line view with active-line highlight and auto-scroll when the provider supplies timestamps; plain untimed lyrics are rendered as a readable list. Providers include LrcLib, BetterLyrics, BiniLyrics, KuGou, Megalobiz, SimpMusic, Unison, LyricsPlus, LrcRed, Genius, and YouTubeLyrics.
+- **Lyrics**: synced line view with active-line highlight and auto-scroll when the provider supplies timestamps; plain untimed lyrics are rendered as a readable list.
 - **Offline downloads**: download from Now Playing or track rows in Detail using the selected quality ceiling; saved under app storage with a metadata index. Library **Downloads** shows total size, progress %, failed state, Retry, Cancel while active, Remove, and offline playback of saved files.
 - **Library**: Playlists / Liked / Artists / Albums / Downloads tabs. Liked tracks, recently played tracks, playlists, history, and settings persist locally.
 - **Search**: immediate reset on query change, stale-response guard, debounce with 15-second timeout, genre chips/recents submit, and offline error state with Retry.
@@ -51,7 +71,7 @@ Only YouTube Music is integrated as a real metadata and audio streaming source. 
 
 ### Not wired into the UI
 
-Some BitChord engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, Hi-Res module sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, and listen together.
+Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, Hi-Res module sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, and listen together.
 
 ## Installation
 
@@ -75,61 +95,12 @@ adb install -r AerooMusic-v0.1.0-beta.1-debug.apk
 - Android 8.0 (API 26) or newer (minSdk 26; targetSdk 37).
 - Internet connection for YouTube Music catalog/search/streaming. Downloaded tracks can play offline.
 - Free storage for downloaded tracks.
-- Optional: a Last.fm API key baked in at build time for genre-tagged auto queue. Without it, the app uses the "Auto mix" fallback.
+- Optional: a Last.fm API key configured in the build for genre-tagged auto queue. Without it, the app uses the "Auto mix" fallback.
 - The app requests notification permission on Android 13+ when it starts playback (foreground playback notification). It does not request sensitive permissions beyond network/storage/notification needs declared in the manifest.
 
-### Building from source
+### Source code
 
-- JDK 17 (`JAVA_HOME`).
-- Android SDK with platform/build-tools matching the project configuration.
-- `local.properties` in the project root (UTF-8 **without BOM**):
-
-```properties
-sdk.dir=D:/path/to/android-sdk
-LASTFM_API_KEY=
-YTM_API_KEY=
-YTM_CLIENT_VERSION=1.20261213.16.00
-YTM_VISITOR_DATA=
-BITCHORD_GOOGLE_API_KEY=
-```
-
-- `LASTFM_API_KEY` is optional. `YTM_*` values are optional overrides for the lightweight fallback InnerTube parser; the primary metadata path uses the BitChord engine.
-- `BITCHORD_GOOGLE_API_KEY` is the public YouTube web InnerTube key used by the PoToken WebView (`x-goog-api-key`). It is injected into `bitchord` as `BuildConfig.BITCHORD_GOOGLE_API_KEY` at build time so the key stays out of the repository. Fill it in before building; streaming/playback resolution needs it.
-- `local.properties` is ignored by git. Do not commit API keys, tokens, signing keys, or other local secrets.
-
-### Build and test commands
-
-```powershell
-$env:JAVA_HOME='D:\path\to\jdk17'
-.\gradlew.bat :app:assembleDebug :core:designsystem:test :domain:queue:test :provider:ytmusic:test --console=plain
-```
-
-Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`.
-
-Unit tests (28 total):
-
-- `:core:designsystem` ColorContrastTest — 4
-- `:domain:queue` AutoQueueEngineTest — 11 (genre locks, variation rules, Last.fm fallback, radio "Auto mix" fallback)
-- `:domain:queue` CoreLogicTest — 7
-- `:provider:ytmusic` InnerTubeParsersTest — 6
-
-Static analysis: `.\gradlew.bat :app:lintDebug` (0 errors, 7 warnings at last run).
-
-## Project layout
-
-```
-app/                     Application, navigation, AeroAppViewModel, Hilt DI
-bitchord/                BitChord shared engine (InnerTube/InnertubeX, StreamResolver, models, lyrics/proxy utilities)
-core/model/              Track, Artist, Album, Playlist, PlayerState, ProviderError, HomeFeed
-core/designsystem/       Theme, components, palette
-core/ui/                 Chrome, top bar, state views
-core/datastore/          DataStore settings (provider fixed to YouTube Music, tweaks, recent/liked tracks, sleep timer)
-domain/provider/         MusicProvider interface
-domain/queue/            AutoQueueEngine, GenreTaxonomy, PlaybackQueueController, TitleNormalizer
-data/lastfm/             Last.fm tag/similarity client with Room cache
-provider/ytmusic/        YtMusicProvider, BitChordCatalog, InnerTube fallback parser, playback controller/service, DownloadStore
-feature/*                onboarding, home, search, library, detail, nowplaying, queue, settings
-```
+Application source code is not distributed in this repository; only the showcase documentation, screenshots, and release artifact are published here.
 
 ## Verification Status
 
@@ -139,12 +110,12 @@ Verified on Android 13 x86_64 emulator (`farm01`, AVD, 1080x2340) with debug bui
 - Search idle/results/offline states, artist detail, queue reorder/play-next/remove menu, plain lyrics, Library Playlists/Liked/Downloads, Settings sleep timer persistence (`14 min left` after force-stop), offline downloaded track playback, notification permission prompt, and background playback refresh verified in the prior upgrade run.
 - Persistence: liked track and sleep timer survive force-stop/relaunch.
 - No `FATAL EXCEPTION` entries observed during tested flows.
-- Unit tests 28/28 green; `:app:lintDebug` succeeded with 0 errors and 7 warnings.
+- Unit tests 28/28 green at build time; static analysis at build time reported 0 errors and 7 warnings.
 
 Not yet verified live / known test gaps:
 
 - Real physical phone, lock-screen controls on a physical device, screen-off playback, and physical headset/Bluetooth controls.
-- Last.fm-tagged genre-locked queue with a real `LASTFM_API_KEY` (logic covered by fixtures/tests; key blank in builds).
+- Last.fm-tagged genre-locked queue with a real API key (logic covered by tests only).
 - Download retry/cancel under slow or failing networks.
 - Search 15-second timeout under an artificially slow network (offline error state was verified).
 - Devices other than the Android 13 x86_64 emulator, and Android versions below/above 13.
@@ -159,9 +130,9 @@ Not yet verified live / known test gaps:
 - Download retry/cancel under failing networks and the 15-second search timeout under slow networks are **Not yet fully tested**.
 - Playlist recommendations on Home come from YouTube Music shelves; if none are returned, the hero falls back to the single-track card.
 - The Home hero carousel does not auto-advance; it is swipe/tap only.
-- The app contains some lint warnings (7, mostly Gradle version-catalog suggestions); none are build errors.
+- The build contains some lint warnings (7, mostly Gradle version-catalog suggestions); none are build errors.
 - Real physical-device testing is limited; the primary test target is an Android 13 x86_64 emulator.
-- Some BitChord features listed above are not wired into the app UI.
+- Some engine features listed above are not wired into the app UI.
 
 ## Bug Reports
 
@@ -177,9 +148,9 @@ This is a beta project; reports help prioritise fixes.
 
 ## License
 
-No open-source license has been chosen for this repository yet. No `LICENSE` file is included at this time, and the absence of a license file means the source is not automatically licensed for redistribution or reuse. A license will be chosen explicitly before any public license terms are declared.
+No open-source license has been chosen for this repository yet. No `LICENSE` file is included at this time, and no source code is published in this repository. The absence of a license file means no license is granted for redistribution or reuse of the published materials.
 
-Third-party components and data sources retain their own licenses, terms, and attribution requirements, including (without limitation) YouTube Music (unofficial access for personal use; AerooMusic is not affiliated with YouTube or Google), Last.fm API data, and the BitChord engine components (InnerTubeX, NewPipe fallback). See the in-app **Settings → Developer & Support** attribution section and dependency licenses for details. No third-party attribution, copyright notice, or license requirement is removed or replaced by this repository.
+Third-party components and data sources retain their own licenses, terms, and attribution requirements, including (without limitation) YouTube Music (unofficial access for personal use; AerooMusic is not affiliated with YouTube or Google), Last.fm API data, and the engine components used by the app. See the in-app **Settings → Developer & Support** attribution section for details. No third-party attribution, copyright notice, or license requirement is removed or replaced by this repository.
 
 ## Attribution
 

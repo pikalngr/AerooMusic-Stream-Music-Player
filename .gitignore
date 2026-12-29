@@ -1,8 +1,12 @@
 *.iml
 .gradle/
 /local.properties
-/.idea/
+local.properties
+.idea/
+.vscode/
+.kotlin/
 .DS_Store
+Thumbs.db
 /build
 /*/build
 /*/*/build
@@ -21,12 +25,6 @@
 .env.*
 keystore.properties
 signing.properties
-local.properties
 *.hprof
-Thumbs.db
-.idea/
-.vscode/
-.kotlin/
-app/release/
-captures/
 *.log
+app/release/

@@ -15,6 +15,26 @@ AerooMusic `v0.1.0-beta.1` is an early beta release for testing and feedback. It
 - Synced lyrics when timestamps are available, plain untimed lyrics fallback.
 - Dark-first emerald/teal UI with mint/aqua accent, glass cards/dialogs, motion tuning, 48 dp touch targets, notification permission request on Android 13+.
 
+## Screenshots
+
+Captured on an Android 13 x86_64 emulator from the `v0.1.0-beta.1` debug build.
+
+| Home — hero playlist card deck | Now Playing |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/home-card-deck.jpg" width="340" alt="Home screen with swipeable playlist card deck"> | <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/now-playing.jpg" width="340" alt="Now Playing screen"> |
+
+| Playlist Detail | Search Results |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/playlist-detail.jpg" width="340" alt="Playlist detail with play and shuffle actions"> | <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/search-results.jpg" width="340" alt="Search results for Tulus"> |
+
+| Library — Downloads | Queue |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/library-downloads.jpg" width="340" alt="Library downloads tab with storage usage"> | <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/queue.jpg" width="340" alt="Queue screen with coming up list"> |
+
+| Lyrics | Settings — Playback |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/lyrics.jpg" width="340" alt="Lyrics screen"> | <img src="https://raw.githubusercontent.com/pikalngr/AerooMusic-Stream-Music-Player/main/docs/screenshots/settings-playback.jpg" width="340" alt="Playback settings including equalizer, audio quality, and sleep timer"> |
+
 ## Known Limitations
 
 - Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: **Not yet fully tested**.
