@@ -2,6 +2,25 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.6] - 2026-12-29
+
+Sixth public beta pre-release. App version: `0.1.0` (`versionCode 6`); release tag: `v0.1.0-beta.6`; channel: Beta (Pre-release).
+
+### New Features
+
+- **Trending Now from Spotify Top 50 Indonesia**: Home's Trending Now now reads Spotify's public **Top 50 - Indonesia** playlist (`37i9dQZEVXbObFQZ3JLcXt`) via its public embed page, resolves tracks to YouTube Music via search/matching, and displays them in Spotify chart order. No Spotify login or account is required.
+- In-memory 20-minute cache for resolved Spotify trending tracks to avoid refetching on every Home refresh.
+- If Spotify trending fails, Trending Now falls back to the YouTube Music **Trending 20 Indonesia** chart when available; otherwise the section is hidden.
+
+### Fixed
+
+- None beyond beta.5; the beta.5 personalization relevance fixes and chart/fallback behavior remain included.
+
+### Verification
+
+- `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:provider:ytmusic:testDebugUnitTest` pass (19 unit tests green).
+- Live on Android 13 x86_64 emulator: Home > Trending Now showed Spotify Top 50 Indonesia order resolved to YouTube Music tracks, e.g. 01 `iqro'` - Raim Laode, 02 `Dunia Yang Nanti` - Raim Laode, 03 `Sesi Potret (feat. Ari Lesmana)` - e?au, Ari Lesmana, 04 `Amnesia` - Al Ghazali, 05 `Separuh Aku` - NOAH, 06 `Jatuh Suka` - Tulus, 07 `About You` - The 1975, 09 `Teh Hijau` - Tulus; no FATAL EXCEPTION in logcat.
+
 ## [0.1.0-beta.5] - 2026-12-29
 
 Fifth public beta pre-release. App version: `0.1.0` (`versionCode 5`); release tag: `v0.1.0-beta.5`; channel: Beta (Pre-release).
