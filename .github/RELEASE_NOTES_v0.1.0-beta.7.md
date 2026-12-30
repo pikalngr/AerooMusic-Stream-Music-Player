@@ -9,7 +9,7 @@ AerooMusic `v0.1.0-beta.7` is the seventh public beta pre-release (`versionName 
   - **Update nanti** ? dismisses the prompt for now; the update remains available from **Settings -> General -> Updates**.
 - The launch check runs silently in the background; if you are already on the latest build, no dialog is shown and Home loads normally.
 - Manual checks in **Settings -> General -> Updates** still show installed vs latest version, release notes, download progress, and Install button.
-- All features from `v0.1.0-beta.7` are included: Spotify **Top 50 - Indonesia** as the primary Trending Now source (mapped to YouTube Music in chart order), YouTube Music charts as fallback, personalized Home mixes and **Saran Untukmu**, user playlists/import, and in-app updates.
+- All features from `v0.1.0-beta.7` are included: the global top chart as the primary Trending Now source (mapped to the music service in chart order), the music service charts as fallback, personalized Home mixes and **Saran Untukmu**, user playlists/import, and in-app updates.
 
 ## Screenshots
 
@@ -34,12 +34,12 @@ Screenshots below are from the `v0.1.0-beta.3` UI; later builds add the personal
 ## Known Limitations
 
 - Startup update prompt depends on GitHub Releases / Atom feed availability; when the check fails silently, manual checks show the error.
-- Trending Now depends on Spotify's public Top 50 Indonesia embed page and matching each track to the YouTube Music catalog; if Spotify or matching fails, the app falls back to the YouTube Music charts, and if that also fails the section is hidden.
-- Personalized recommendations depend on YouTube Music search/radio results for your liked songs, history, and playlists; if enrichment fails or times out, Saran Untukmu is hidden and Home keeps the standard feed.
+- Trending Now depends on the public chart provider and matching each track to the the music service catalog; if the playlist service or matching fails, the app falls back to the the music service charts, and if that also fails the section is hidden.
+- Personalized recommendations depend on the music service search/radio results for your liked songs, history, and playlists; if enrichment fails or times out, Saran Untukmu is hidden and Home keeps the standard feed.
 - Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: **Not yet fully tested**.
-- Last.fm-tagged genre-locked queue with a real API key: **Not yet fully tested**.
+- the tag provider-tagged genre-locked queue with a real API key: **Not yet fully tested**.
 - Tested primarily on an Android 13 x86_64 emulator; other devices and Android versions are **Not yet fully tested**.
-- Only YouTube Music is supported for playback and catalog. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
+- Only the music service is supported for playback and catalog. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
 - This release asset is a **debug** APK, not a production-signed build. Updating over an older beta uses the same debug signing key; if installation fails, uninstall the old build first (local data may be lost).
 - Some BitChord features are not wired into the UI yet: crossfade/Automix, Hi-Res sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, listen together.
 

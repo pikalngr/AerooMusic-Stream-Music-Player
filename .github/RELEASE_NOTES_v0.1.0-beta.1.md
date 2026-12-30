@@ -4,10 +4,10 @@ AerooMusic `v0.1.0-beta.1` is an early beta release for testing and feedback. It
 
 ## What's New
 
-- YouTube Music catalog and streaming with one Media3 `MediaSessionService` for background playback (BitChord InnerTubeX resolver + NewPipe fallback).
-- Home hero playlist recommendations as a swipeable card-deck carousel (up to 8 playlist cards from YouTube Music home shelves), opening playlist detail with Play all / Shuffle.
+- the music service catalog and streaming with one Media3 `MediaSessionService` for background playback (BitChord InnerTubeX resolver + NewPipe fallback).
+- Home hero playlist recommendations as a swipeable card-deck carousel (up to 8 playlist cards from the music service home shelves), opening playlist detail with Play all / Shuffle.
 - Full queue actions: play all, play next, move up/down, remove from queue, add to queue, clear queue, shuffle, repeat.
-- Auto queue locked to the anchor genre via Last.fm when configured, with YouTube Music radio + same-artist "Auto mix" fallback when Last.fm is unavailable.
+- Auto queue locked to the anchor genre via the tag provider when configured, with the music service radio + same-artist "Auto mix" fallback when the tag provider is unavailable.
 - Persistent liked tracks, recent history, playlists, settings, and sleep timer; Library tabs for Playlists / Liked / Artists / Albums / Downloads.
 - Offline downloads with quality ceiling, storage size, per-track progress, failed state, Retry, Cancel, and Remove; downloaded tracks play offline.
 - Search improvements: stale-result guard, 15-second timeout, genre chips/recents submit, offline error state with Retry.
@@ -38,11 +38,11 @@ Captured on an Android 13 x86_64 emulator from the `v0.1.0-beta.1` debug build.
 ## Known Limitations
 
 - Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: **Not yet fully tested**.
-- Last.fm-tagged genre-locked queue with a real API key: **Not yet fully tested** (logic covered by unit tests; key blank in this build).
+- the tag provider-tagged genre-locked queue with a real API key: **Not yet fully tested** (logic covered by unit tests; key blank in this build).
 - Download retry/cancel under slow or failing networks and the search 15-second timeout under slow networks: **Not yet fully tested**.
 - Tested primarily on an Android 13 x86_64 emulator; other devices and Android versions: **Not yet fully tested**.
-- Only YouTube Music is supported. Playback, metadata, lyrics, and artwork depend on third-party providers and may change or become unavailable.
-- Home playlist recommendations depend on YouTube Music shelves; if none are returned, the hero falls back to a single-track card. The carousel does not auto-advance.
+- Only the music service is supported. Playback, metadata, lyrics, and artwork depend on third-party providers and may change or become unavailable.
+- Home playlist recommendations depend on the music service shelves; if none are returned, the hero falls back to a single-track card. The carousel does not auto-advance.
 - This release asset is a **debug** APK, not a production-signed build.
 - 7 lint warnings remain (mostly Gradle version-catalog suggestions); 0 lint errors.
 - Some BitChord features are not wired into the UI yet: crossfade/Automix, Hi-Res sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, listen together.

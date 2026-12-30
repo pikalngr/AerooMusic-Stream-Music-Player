@@ -13,7 +13,7 @@ AerooMusic `v0.1.0-beta.4` is the fourth public beta pre-release (`versionName 0
 - **Modes**: **Familiar** (favorite artists first), **Seimbang** (mix of familiar and new), **Jelajah** (more discovery-first tracks).
 - **Tuning modal**: tap the tune icon in the Home header (or **Atur** on the taste chip / Saran Untukmu) to enable or disable personalization, toggle which sources are used (Liked / History / Playlists), and switch discovery mode. Preferences persist on-device.
 - Home auto-refreshes recommendations softly when settings change, when you like/unlike a song, or when your playlists change; if enrichment fails or times out it falls back to the normal Home feed.
-- All features from `v0.1.0-beta.3` are included: user playlists (create/add/remove/delete), Spotify and YouTube Music playlist link import, and the in-app updater checking GitHub Releases.
+- All features from `v0.1.0-beta.3` are included: user playlists (create/add/remove/delete), the playlist service and the music service playlist link import, and the in-app updater checking GitHub Releases.
 
 ## Screenshots
 
@@ -37,11 +37,11 @@ Screenshots below are from the `v0.1.0-beta.3` UI; `v0.1.0-beta.4` adds the pers
 
 ## Known Limitations
 
-- Personalized recommendations depend on YouTube Music search/radio results for your liked songs, history, and playlists; if the provider fails or times out, Home falls back to the standard feed.
+- Personalized recommendations depend on the music service search/radio results for your liked songs, history, and playlists; if the provider fails or times out, Home falls back to the standard feed.
 - Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: **Not yet fully tested**.
-- Last.fm-tagged genre-locked queue with a real API key: **Not yet fully tested**.
+- the tag provider-tagged genre-locked queue with a real API key: **Not yet fully tested**.
 - Tested primarily on an Android 13 x86_64 emulator; other devices and Android versions are **Not yet fully tested**.
-- Only YouTube Music is supported. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
+- Only the music service is supported. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
 - This release asset is a **debug** APK, not a production-signed build. Updating over an older beta uses the same debug signing key; if installation fails, uninstall the old build first (local data may be lost).
 - Some BitChord features are not wired into the UI yet: crossfade/Automix, Hi-Res sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, listen together.
 

@@ -4,11 +4,11 @@ AerooMusic `v0.1.0-beta.6` is the sixth public beta pre-release (`versionName 0.
 
 ## What's New in This Build
 
-- **Trending Now sourced from Spotify Top 50 Indonesia**: the Home **Trending Now** list now fetches Spotify's public **Top 50 - Indonesia** playlist (`37i9dQZEVXbObFQZ3JLcXt`) from its public embed page, resolves each entry to YouTube Music, and displays the tracks in Spotify chart order (for example *iqro'* and *Dunia Yang Nanti* by Raim Laode, *Sesi Potret* by eńau, *Amnesia* by Al Ghazali, *Separuh Aku* by NOAH, *Jatuh Suka* by Tulus, etc.).
-- No Spotify account or login is needed; only the public chart track list is read and matched to the YouTube Music catalog.
-- Spotify trending results are cached in memory for 20 minutes per app process to avoid refetching on every Home refresh.
-- If Spotify Top 50 cannot be loaded or matched, the section falls back to the YouTube Music **Trending 20 Indonesia** chart if available, and hides when neither source works.
-- Includes all fixes and features from `v0.1.0-beta.5`: real chart-based Trending (now superseded by Spotify Top 50 as the primary source), fixed **Saran Untukmu** relevance (no unrelated trending fallback), per-query 18-second personalization timeouts with partial results, and personalized Home mixes/settings.
+- **Trending Now sourced from global top chart**: the Home **Trending Now** list now fetches a public chart feed, resolves each entry to the music service, and displays the tracks in the playlist service chart order (for example *iqro'* and *Dunia Yang Nanti* by Raim Laode, *Sesi Potret* by eńau, *Amnesia* by Al Ghazali, *Separuh Aku* by NOAH, *Jatuh Suka* by Tulus, etc.).
+- No the playlist service account or login is needed; only the public chart track list is read and matched to the the music service catalog.
+- the playlist service trending results are cached in memory for 20 minutes per app process to avoid refetching on every Home refresh.
+- If the playlist service Top 50 cannot be loaded or matched, the section falls back to the the music service **Trending 20 Indonesia** chart if available, and hides when neither source works.
+- Includes all fixes and features from `v0.1.0-beta.5`: real chart-based Trending (now superseded by the playlist service Top 50 as the primary source), fixed **Saran Untukmu** relevance (no unrelated trending fallback), per-query 18-second personalization timeouts with partial results, and personalized Home mixes/settings.
 
 ## Screenshots
 
@@ -32,12 +32,12 @@ Screenshots below are from the `v0.1.0-beta.3` UI; later builds add the personal
 
 ## Known Limitations
 
-- Trending Now depends on Spotify's public Top 50 Indonesia embed page and matching each track to the YouTube Music catalog; if Spotify or matching fails, the app falls back to the YouTube Music charts, and if that also fails the section is hidden.
-- Personalized recommendations depend on YouTube Music search/radio results for your liked songs, history, and playlists; if enrichment fails or times out, Saran Untukmu is hidden and Home keeps the standard feed.
+- Trending Now depends on the public chart provider and matching each track to the the music service catalog; if the playlist service or matching fails, the app falls back to the the music service charts, and if that also fails the section is hidden.
+- Personalized recommendations depend on the music service search/radio results for your liked songs, history, and playlists; if enrichment fails or times out, Saran Untukmu is hidden and Home keeps the standard feed.
 - Real-device lock-screen, screen-off playback, and physical headset/Bluetooth controls: **Not yet fully tested**.
-- Last.fm-tagged genre-locked queue with a real API key: **Not yet fully tested**.
+- the tag provider-tagged genre-locked queue with a real API key: **Not yet fully tested**.
 - Tested primarily on an Android 13 x86_64 emulator; other devices and Android versions are **Not yet fully tested**.
-- Only YouTube Music is supported for playback and catalog. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
+- Only the music service is supported for playback and catalog. Playback, metadata, lyrics, artwork, and recommendations depend on third-party providers and may change or become unavailable.
 - This release asset is a **debug** APK, not a production-signed build. Updating over an older beta uses the same debug signing key; if installation fails, uninstall the old build first (local data may be lost).
 - Some BitChord features are not wired into the UI yet: crossfade/Automix, Hi-Res sources, local file library, proxy UI, scrobbling, Discord RPC, album canvas, widgets/quick tile, wear/cast, Google sign-in, backup/sync, listen together.
 
