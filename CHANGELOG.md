@@ -2,6 +2,27 @@
 
 All notable changes to AerooMusic are recorded here. The project uses `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.12] - 2026-12-30 (production-signed, published)
+
+Twelfth public beta pre-release, hardening Search guest-identity recovery after beta.11. App version `0.1.0` (`versionCode 12`); tag `v0.1.0-beta.12`; channel Beta (Pre-release); published on GitHub Releases and the website. Canonical APK `AerooMusic-v0.1.0-beta.12.apk`, 24,091,882 bytes, SHA-256 `0a67819c37abfcccda309dc05232ffebf68fd3096d48c8ec74f8b7ca2e640c1a`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+
+- Release: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.12`
+- Asset: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.12/AerooMusic-v0.1.0-beta.12.apk`
+- Website: `https://aeroomusic.kanaeldev.dpdns.org/` (download links use `?v=20261230f`)
+
+### Fixed
+
+- **Search HTTP 403 recovery on guest search:** a forced guest-config refresh now always mints a fresh visitor id, even when the initial home/config scrape fails or returns the same stale id, and never reuses the rejected visitor id. On HTTP 401/403 the lightweight client retries with the fresh identity, then retries once without visitor data/header if still rejected; recovery is bounded to two steps and applies only to 401/403.
+- **Bounded Search network calls:** the lightweight client uses dedicated bounded HTTP clients — 6 seconds for config calls and 15 seconds for search request calls — with interrupted calls mapped to the timeout error. The UI search budget is raised from 45 seconds to 75 seconds so recovery has room without hanging.
+- **Carried forward from beta.11:** Play All / Shuffle playlist queue order fix, 6-hour guest-config TTL, and Search timeout/fallback behavior.
+
+### Verification
+
+- Unit tests: 114 tests across 19 suites, 0 failures (including `AnonymousWebConfigTest` 4, with new coverage that a refreshed visitor never reuses the rejected identity and the two-step 401/403 recovery policy).
+- Build: signed production beta.12 release (`-PaerooReleaseLine=beta9`, `versionCode 12`) builds cleanly; `apksigner verify --print-certs` reports v2 Verified and production signer SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`; APK is 24,091,882 bytes, `versionName 0.1.0`, non-debuggable.
+- Live release check on Android 13 x86_64 emulator: installed production beta.11, upgraded in place with `adb install -r` beta.12 (no uninstall), completed onboarding, and Search returned real results for `sekian` (Top result The Jeblogs, 4.37M monthly), `tulus` (Top result Tulus, 45.7M monthly), and after force-stop cold start `pamungkas` (Top result Pamungkas, 9.67M monthly), with no 403, no timeout, and no `FATAL EXCEPTION`.
+- GitHub pre-release and website serve the canonical beta.12 artifact and updated page with the new hash and cache-busted links; public APK downloads re-hash to `0a67819c37abfcccda309dc05232ffebf68fd3096d48c8ec74f8b7ca2e640c1a`.
+
 ## [0.1.0-beta.11] - 2026-12-30 (production-signed, published)
 
 Eleventh public beta pre-release, published so production-signed beta.10 installs can update in place from inside the app. App version `0.1.0` (`versionCode 11`); tag `v0.1.0-beta.11`; channel Beta (Pre-release); published on GitHub Releases and the website. Canonical APK `AerooMusic-v0.1.0-beta.11.apk`, 24,091,882 bytes, SHA-256 `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.

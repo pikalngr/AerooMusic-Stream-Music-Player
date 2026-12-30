@@ -1,6 +1,6 @@
 # AerooMusic Beta - Known Issues and Test Gaps
 
-This list covers the published beta release (`v0.1.0-beta.11`,
+This list covers the published beta release (`v0.1.0-beta.12`,
 production-signed). Items are known limitations or unverified flows, not a
 promise that everything else is perfect.
 
@@ -11,19 +11,19 @@ promise that everything else is perfect.
   in `PINNED_PRODUCTION_SIGNER_SHA256`; the keystore itself stays offline outside
   the repository. Without local `keystore.properties`, Gradle emits an unsigned
   internal-only release APK.
-- `-PaerooReleaseLine=beta9` builds `versionCode 11` and reads only
+- `-PaerooReleaseLine=beta9` builds `versionCode 12` and reads only
   `keystore.properties`. A missing selected file never falls back to a debug
   signing identity.
 - Published release (GitHub pre-release, mirrored on the website):
-  `v0.1.0-beta.11`: `AerooMusic-v0.1.0-beta.11.apk`, 24,091,882 bytes, SHA-256
-  `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`,
+  `v0.1.0-beta.12`: `AerooMusic-v0.1.0-beta.12.apk`, 24,091,882 bytes, SHA-256
+  `0a67819c37abfcccda309dc05232ffebf68fd3096d48c8ec74f8b7ca2e640c1a`,
   production certificate `215b...f4fd173`. Published on 2026-12-30 for the
-  Search HTTP 403 guest-identity refresh fix and the Play All queue/playlist
-  order fix, plus the existing Search timeout/fallback and Trending Now
-  features; GitHub and website downloads are re-hashed and matched.
-- Older debug-signed builds cannot update in place to production-signed beta.11;
+  hardened Search HTTP 403 guest-identity recovery and bounded network
+  timeouts, with the beta.11 Play All queue/playlist order fix carried forward;
+  GitHub and website downloads are re-hashed and matched.
+- Older debug-signed builds cannot update in place to production-signed beta.12;
   Android rejects them with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Export a
-  backup from the old build if its screen offers one, uninstall, install beta.11,
+  backup from the old build if its screen offers one, uninstall, install beta.12,
   and import. Downloaded audio is not part of the backup and must be downloaded
   again.
 - Completed update downloads are copied to public `Download/AerooMusic-<tag>.apk`
@@ -48,7 +48,7 @@ promise that everything else is perfect.
   download section, install steps, FAQ, and the published GitHub release notes
   explain the exact dialog, state that it is not a virus warning, and tell users
   to tap `Tetap install`.
-- AerooMusic beta.11 is production-signed and declares only: Internet, network
+- AerooMusic beta.12 is production-signed and declares only: Internet, network
   state, notifications, foreground service (media playback), wake lock, request
   install packages (for in-app updates), and legacy write-external-storage with
   `maxSdkVersion=28` (Android 8-9 only, for saving downloaded updates to public
@@ -95,9 +95,11 @@ promise that everything else is perfect.
   `v0.1.0-beta.10` release passed on the Android 13 emulator: the app detected
   beta.10 from GitHub Releases, offered the update, downloaded the canonical
   beta.10 APK, verified the production signer and versionCode 10, and opened
-  the system installer in place. Beta.11 reuses the same production signer and
-  updater verification path (unit-tested); a live beta.10 → beta.11 in-app
-  install was not separately repeated. Earlier QA with a legacy test build also
+  the system installer in place. Beta.12 installed in place over production
+  beta.11 with `adb install -r` on the Android 13 emulator, preserving the
+  production signing chain; the in-app updater from beta.11 to beta.12 uses the
+  same signer-compatible verification path (unit-tested) and was not separately
+  repeated as a live in-app download. Earlier QA with a legacy test build also
   verified beta.9 update notification delivery and public-Downloads saving.
 - Signer-compatible verification and migration refusal are unit-tested
   (`UpdateSecurityTest` 17, `UpdateRepositoryParsingTest` 9). Fixtures cover
@@ -127,17 +129,24 @@ promise that everything else is perfect.
 - AerooMusic uses unofficial music-service endpoints for catalog, search, home,
   and streams. Access can be rate-limited, return HTTP 403, time out, or change
   without notice. There is no guarantee of stable online streaming.
-- Search timeout/fallback fix: the UI search budget is 45 seconds, the primary
-  catalog search is bounded to 12 seconds, and a stalled, timed-out,
-  network-failed, or forbidden primary search falls through to the lightweight
-  client. Unit coverage: `SearchFallbackPolicyTest` 3.
-- Search HTTP 403 stale guest identity fix (this build): the lightweight guest
-  config now expires after 6 hours, a 401/403 forces a refresh once, and a
-  forced refresh mints a fresh visitor id via the YouTube bootstrap instead of
-  reusing the rejected visitor id. Debug live check on the Android 13 emulator
-  returned `sekian` results without 403; a live cold-start 403 reproduction on
-  a physical device was still unavailable (phone disconnected).
-- Queue Play All fix (this build): playlist playback runs in a fixed playlist
+- Search timeout/fallback fix: the UI search budget is 75 seconds (raised from
+  45 seconds in beta.12), the primary catalog search is bounded to 12 seconds,
+  and a stalled, timed-out, network-failed, or forbidden primary search falls
+  through to the lightweight client. Unit coverage: `SearchFallbackPolicyTest` 3.
+- Search HTTP 403 guest-identity recovery (this build): the lightweight guest
+  config expires after 6 hours, and a forced refresh always mints a fresh
+  visitor id even if the initial config fetch fails or returns the same stale
+  id; the rejected visitor id is never reused. On HTTP 401/403 the client
+  retries with the fresh identity, then retries once without visitor data if
+  still rejected (two bounded recovery steps). Config calls time out at 6
+  seconds and request calls at 15 seconds (`InterruptedIOException` maps to the
+  timeout error). Unit coverage: `AnonymousWebConfigTest` 4. Live check on the
+  production-signed beta.12 release APK (Android 13 x86_64 emulator): installed
+  over production beta.11 with `adb install -r`; Search returned results for
+  `sekian`, `tulus`, and after force-stop cold start `pamungkas`, with no 403,
+  timeout, or crash. Physical-device verification remains outstanding (phone
+  disconnected).
+- Queue Play All fix (carried from beta.11): playlist playback runs in a fixed playlist
   mode with auto-queue refills disabled, so Play All / Shuffle keeps the
   playlist order across skips and off-playlist radio/genre songs are not
   appended for short playlists. Append jobs are serialized instead of cancelling
@@ -185,11 +194,11 @@ promise that everything else is perfect.
   force-stop until the app/service starts again.
 - Equalizer, playback speed, skip silence, queue reorder, shuffle, and repeat are
   wired and build-tested; not all were re-tested individually on the final
-  published beta.11 build.
+  published beta.12 build.
 
 ## Physical-device test gaps
 
-- Physical-device verification of the final beta.11 build, cellular/mobile-data
+- Physical-device verification of the final beta.12 build, cellular/mobile-data
   behavior, lock-screen/Bluetooth controls, screen-off battery behavior, and
   background notification scheduling remain unverified (test phone
   disconnected).
