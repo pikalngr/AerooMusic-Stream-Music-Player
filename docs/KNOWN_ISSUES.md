@@ -1,28 +1,29 @@
 # AerooMusic Beta - Known Issues and Test Gaps
 
-This list covers the published beta release (`v0.1.0-beta.9`,
+This list covers the published beta release (`v0.1.0-beta.11`,
 production-signed). Items are known limitations or unverified flows, not a
 promise that everything else is perfect.
 
 ## Distribution and signing
 
-- `v0.1.0-beta.9` and later use the production key. Its certificate SHA-256
+- Production releases from `v0.1.0-beta.9` onward use the production key. Its certificate SHA-256
   `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` is pinned
   in `PINNED_PRODUCTION_SIGNER_SHA256`; the keystore itself stays offline outside
   the repository. Without local `keystore.properties`, Gradle emits an unsigned
   internal-only release APK.
-- `-PaerooReleaseLine=beta9` builds `versionCode 9` and reads only
+- `-PaerooReleaseLine=beta9` builds `versionCode 11` and reads only
   `keystore.properties`. A missing selected file never falls back to a debug
   signing identity.
 - Published release (GitHub pre-release, mirrored on the website):
-  `v0.1.0-beta.9`: `AerooMusic-v0.1.0-beta.9.apk`, 24,075,498 bytes, SHA-256
-  `a4473a9246f0aaafe8080d40b83e7eda0f19923f2cf668fc89ba00ef4f0d3195`,
-  production certificate `215b...f4fd173`. Republished on 2026-12-30 with the
-  Search timeout/fallback and Trending Now fixes; GitHub and website downloads
-  were re-hashed and matched.
-- Older debug-signed builds cannot update in place to production-signed beta.9;
+  `v0.1.0-beta.11`: `AerooMusic-v0.1.0-beta.11.apk`, 24,091,882 bytes, SHA-256
+  `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`,
+  production certificate `215b...f4fd173`. Published on 2026-12-30 for the
+  Search HTTP 403 guest-identity refresh fix and the Play All queue/playlist
+  order fix, plus the existing Search timeout/fallback and Trending Now
+  features; GitHub and website downloads are re-hashed and matched.
+- Older debug-signed builds cannot update in place to production-signed beta.11;
   Android rejects them with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Export a
-  backup from the old build if its screen offers one, uninstall, install beta.9,
+  backup from the old build if its screen offers one, uninstall, install beta.11,
   and import. Downloaded audio is not part of the backup and must be downloaded
   again.
 - Completed update downloads are copied to public `Download/AerooMusic-<tag>.apk`
@@ -47,7 +48,7 @@ promise that everything else is perfect.
   download section, install steps, FAQ, and the published GitHub release notes
   explain the exact dialog, state that it is not a virus warning, and tell users
   to tap `Tetap install`.
-- AerooMusic beta.9 is production-signed and declares only: Internet, network
+- AerooMusic beta.11 is production-signed and declares only: Internet, network
   state, notifications, foreground service (media playback), wake lock, request
   install packages (for in-app updates), and legacy write-external-storage with
   `maxSdkVersion=28` (Android 8-9 only, for saving downloaded updates to public
@@ -76,7 +77,7 @@ promise that everything else is perfect.
 - Backup codec, validation, dedupe, merge, and clean-install restoration are
   covered by JVM unit tests. The SAF export/import flow was exercised end-to-end
   on the Android 13 emulator with an older production-candidate install,
-  uninstall, production beta.9 install, and import restoring preferences,
+  uninstall, production beta install, and import restoring preferences,
   liked/recent tracks, and playlists; downloaded audio was correctly excluded.
 
 ## Updater
@@ -90,19 +91,19 @@ promise that everything else is perfect.
   production certificate).
 - An APK signed with a different key fails closed. Android also rejects it with
   `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
-- Live updater/notification QA against the published `v0.1.0-beta.9` release
-  passed on the Android 13 emulator: a legacy test build detected beta.9 from
-  GitHub Releases, posted the update notification, opened the update dialog from
-  the notification tap, downloaded the canonical beta.9 APK to 100%, and the
-  public-Downloads QA build saved the APK to
-  `/sdcard/Download/AerooMusic-v0.1.0-beta.9.apk` (MediaStore `Download/`) even
-  when the signature migration check refused install.
-- A later production-signed in-place update remains unverified until a newer
-  production release exists; signer-compatible verification and migration
-  refusal are unit-tested (`UpdateSecurityTest` 17, `UpdateRepositoryParsingTest`
-  9). Fixtures cover API/Atom parsing, canonical beta.9 asset selection,
-  debug-asset exclusion, malformed metadata, 404, corrupt/incomplete APK,
-  package/signer/downgrade failures, and migration messaging.
+- Live in-app update QA from production-signed beta.9 to the published
+  `v0.1.0-beta.10` release passed on the Android 13 emulator: the app detected
+  beta.10 from GitHub Releases, offered the update, downloaded the canonical
+  beta.10 APK, verified the production signer and versionCode 10, and opened
+  the system installer in place. Beta.11 reuses the same production signer and
+  updater verification path (unit-tested); a live beta.10 → beta.11 in-app
+  install was not separately repeated. Earlier QA with a legacy test build also
+  verified beta.9 update notification delivery and public-Downloads saving.
+- Signer-compatible verification and migration refusal are unit-tested
+  (`UpdateSecurityTest` 17, `UpdateRepositoryParsingTest` 9). Fixtures cover
+  API/Atom parsing, canonical release asset selection, debug-asset exclusion,
+  malformed metadata, 404, corrupt/incomplete APK, package/signer/downgrade
+  failures, and migration messaging.
 
 ## Update notifications
 
@@ -115,23 +116,36 @@ promise that everything else is perfect.
   working, only OS notifications are suppressed.
 - Notifications are deduplicated per release tag in SharedPreferences; a
   different/newer tag notifies again.
-- Live delivery was verified against published `v0.1.0-beta.9`: notification id
-  2560 posted on channel `app_updates` (importance 4), title `Update AerooMusic
-  tersedia`, text `Versi v0.1.0-beta.9 sudah tersedia. Ketuk untuk membuka
-  pembaruan.` Tapping the notification opened MainActivity and the in-app update
-  dialog showing installed and latest versions with the published release notes.
-  Worker scheduling on a physical device and background delivery after deep Doze
-  are not separately measured.
+- Update notification tap-to-dialog was verified on the Android 13 emulator
+  against published releases; tapping the `app_updates` notification opens
+  MainActivity and the in-app update dialog showing installed and latest
+  versions with the published release notes. Worker scheduling on a physical
+  device and background delivery after deep Doze are not separately measured.
 
 ## Search, Trending, and catalog
 
 - AerooMusic uses unofficial music-service endpoints for catalog, search, home,
   and streams. Access can be rate-limited, return HTTP 403, time out, or change
   without notice. There is no guarantee of stable online streaming.
-- Search timeout/fallback fix (this build): the UI search budget is 45 seconds,
-  the primary catalog search is bounded to 12 seconds, and a stalled, timed-out,
+- Search timeout/fallback fix: the UI search budget is 45 seconds, the primary
+  catalog search is bounded to 12 seconds, and a stalled, timed-out,
   network-failed, or forbidden primary search falls through to the lightweight
   client. Unit coverage: `SearchFallbackPolicyTest` 3.
+- Search HTTP 403 stale guest identity fix (this build): the lightweight guest
+  config now expires after 6 hours, a 401/403 forces a refresh once, and a
+  forced refresh mints a fresh visitor id via the YouTube bootstrap instead of
+  reusing the rejected visitor id. Debug live check on the Android 13 emulator
+  returned `sekian` results without 403; a live cold-start 403 reproduction on
+  a physical device was still unavailable (phone disconnected).
+- Queue Play All fix (this build): playlist playback runs in a fixed playlist
+  mode with auto-queue refills disabled, so Play All / Shuffle keeps the
+  playlist order across skips and off-playlist radio/genre songs are not
+  appended for short playlists. Append jobs are serialized instead of cancelling
+  pending playlist tracks, and next() waits briefly for the next item to
+  resolve. Covered by `PlaybackQueueControllerTest` 5 and the existing queue
+  suites (23 tests). Equalizer/queue playback itself was not re-tested live on
+  the emulator because streaming extraction failed on the emulator network
+  (`no playable clients`), which is an emulator/network limitation.
 - Trending Now shows a global top chart resolved to playable catalog tracks,
   with a fallback chart if the primary chart cannot be loaded. If neither loads
   the section is omitted. The Home Trending tile and Trending Now "See all"
@@ -171,11 +185,11 @@ promise that everything else is perfect.
   force-stop until the app/service starts again.
 - Equalizer, playback speed, skip silence, queue reorder, shuffle, and repeat are
   wired and build-tested; not all were re-tested individually on the final
-  published beta.9 build.
+  published beta.11 build.
 
 ## Physical-device test gaps
 
-- Physical-device verification of the final beta.9 build, cellular/mobile-data
+- Physical-device verification of the final beta.11 build, cellular/mobile-data
   behavior, lock-screen/Bluetooth controls, screen-off battery behavior, and
   background notification scheduling remain unverified (test phone
   disconnected).

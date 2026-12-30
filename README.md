@@ -3,11 +3,11 @@
 AerooMusic is an Android music streaming application currently in beta development.
 
 <p align="center">
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.9/AerooMusic-v0.1.0-beta.9.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.9-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.9 APK" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.11/AerooMusic-v0.1.0-beta.11.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20APK-v0.1.0--beta.11-7DE8D2?style=for-the-badge&labelColor=0B1F1B&logo=android&logoColor=7DE8D2" alt="Download AerooMusic v0.1.0-beta.11 APK" height="44">
   </a>
-  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.9">
-    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.9-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.9 release notes" height="44">
+  <a href="https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.11">
+    <img src="https://img.shields.io/badge/Release%20Notes-v0.1.0--beta.11-111827?style=for-the-badge&labelColor=0B1F1B&logo=github&logoColor=white" alt="AerooMusic v0.1.0-beta.11 release notes" height="44">
   </a>
   <a href="https://saweria.co/pikalngr">
     <img src="https://img.shields.io/badge/%E2%9D%A4%20Support%20Saweria-Donasi%20Sukarela-FF7A6B?style=for-the-badge&labelColor=0B1F1B" alt="Support AerooMusic via Saweria" height="44">
@@ -19,11 +19,11 @@ AerooMusic is an Android music streaming application currently in beta developme
 
 **Website:** [https://aeroomusic.kanaeldev.dpdns.org/](https://aeroomusic.kanaeldev.dpdns.org/)
 
-**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.9.apk (24.1 MB, production-signed)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.9/AerooMusic-v0.1.0-beta.9.apk)
+**Direct APK shortcut:** [Download AerooMusic-v0.1.0-beta.11.apk (24.1 MB, production-signed)](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.11/AerooMusic-v0.1.0-beta.11.apk)
 
 **Support the developer:** [Donate via Saweria](https://saweria.co/pikalngr)
 
-This repository is the public showcase and release page for the **v0.1.0-beta.9** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release assets. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
+This repository is the public showcase and release page for the **v0.1.0-beta.11** beta build of AerooMusic, an early build intended for testing and feedback. It contains release notes, screenshots, and the downloadable APK release assets. **Application source code is not published in this repository.** The release is a pre-release and is not intended for production use.
 
 ## Beta Disclaimer
 
@@ -38,18 +38,18 @@ This repository is the public showcase and release page for the **v0.1.0-beta.9*
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.0-beta.9` (published pre-release) |
-| App version (`versionName` / `versionCode`) | `0.1.0` / `9` |
-| Release tag | `v0.1.0-beta.9` |
+| Version | `0.1.0-beta.11` (published pre-release) |
+| App version (`versionName` / `versionCode`) | `0.1.0` / `11` |
+| Release tag | `v0.1.0-beta.11` |
 | Release channel | Beta (Pre-release) |
 | Status | Published on GitHub Releases and the website |
 | Stability | Not guaranteed for production |
 
-The current release uses project version `0.1.0` (`versionCode = 9`), is non-debuggable, and is signed with the production key (certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` pinned in the app). Older beta builds signed with a different key cannot update in place: export a backup if the build supports it, uninstall, clean-install beta.9, and import the backup. Gradle isolates signing identities by release line; without the selected local signing properties it emits an unsigned internal-only `app-release-unsigned.apk`, which is not a public artifact.
+The current release uses project version `0.1.0` (`versionCode = 11`), is non-debuggable, and is signed with the production key (certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` pinned in the app). Older beta builds signed with a different key cannot update in place: export a backup if the build supports it, uninstall, clean-install beta.11, and import the backup. Gradle isolates signing identities by release line; without the selected local signing properties it emits an unsigned internal-only `app-release-unsigned.apk`, which is not a public artifact.
 
 ## Screenshots
 
-Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the older `v0.1.0-beta.7` debug build; layout and visual style remain representative of the beta.9 UI.
+Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the older `v0.1.0-beta.7` debug build; layout and visual style remain representative of the beta.11 UI.
 
 | Home — hero playlist card deck | Now Playing |
 | --- | --- |
@@ -73,7 +73,7 @@ Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the older `v0.1.
 - **Stream engine**: multi-client stream resolution with NewPipe fallback.
 - **Playback**: Media3 `MediaSessionService` background playback with play/pause, previous/next, seek, shuffle, repeat (off/all/one), queue, and media-session controls.
 - **Auto queue**: genre-locked queue with optional genre tags, or a same-artist radio fallback ("Auto mix") when tags are unavailable.
-- **Queue controls**: play all from playlist/album/artist detail, play next, move up/down, remove from queue, add to queue, clear queue, and manual skip.
+- **Queue controls**: play all from playlist/album/artist detail, play next, move up/down, remove from queue, add to queue, clear queue, and manual skip. Play All / Shuffle from a playlist, album, artist, or Trending Now keeps that fixed playlist order across skips and never injects off-playlist auto-queue songs; single-track picks keep Auto mix/radio.
 - **Home hero card deck**: swipeable playlist recommendations from home shelves (up to 8 cards, with additional home shelves when fewer than 8 are found). Centered active card, peeking neighbours, page dots, tap neighbour to snap, tap active card to open playlist detail. Falls back to the single-track hero card only when no playlist recommendations are returned.
 - **Home shelves**: Continue Listening (recent tracks), Liked Songs, Recently Played, and **Trending Now** with global popular tracks. Tapping the Home Trending tile or the Trending Now section header opens a dedicated ranked **Trending Now** screen with all 20 tracks, Play all / Shuffle, and loading/empty/error/offline states. A working Refresh action reloads the feed.
 - **Word-synced lyrics & translation**: karaoke sweep on word-timed lyrics, active-line highlight and auto-scroll, tap-to-seek, source/sync attribution, and an Indonesian/English translation toggle.
@@ -83,7 +83,7 @@ Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the older `v0.1.
 - **Lyrics**: synced line view with active-line highlight and auto-scroll when word or line timestamps are available; plain untimed lyrics are rendered as a readable list.
 - **Offline downloads**: download from Now Playing or track rows in Detail using the selected quality ceiling; saved under app storage with a metadata index. Library **Downloads** shows total size, progress %, failed state, Retry, Cancel while active, Remove, and offline playback of saved files.
 - **Library**: Playlists / Liked / Artists / Albums / Downloads tabs. Liked tracks, recently played tracks, playlists, history, and settings persist locally.
-- **Search**: immediate reset on query change, stale-response guard, debounce with timeout, recents submit, and offline error state with Retry. The beta.9 build raises the search budget to 45 seconds and falls back to a lightweight search path when the primary path is blocked or stalls (12-second primary budget), fixing the beta.9 "Search timed out" failure.
+- **Search**: immediate reset on query change, stale-response guard, debounce with timeout, recents submit, and offline error state with Retry. The beta.11 build raises the search budget to 45 seconds and falls back to a lightweight search path when the primary path is blocked or stalls (12-second primary budget), fixing the earlier "Search timed out" failure.
 - **Playback tweaks** (Settings): skip silence, playback speed 0.5x–2.0x, equalizer presets, audio quality ceiling (Low 64 / Normal 128 / High 256 kbps / Best available; applies to streams and downloads), and sleep timer (15/30/45/60 min) with persisted remaining time across restarts.
 - **Appearance & motion**: dark-first emerald/teal palette with mint/aqua accent (`#7DE8D2`), dynamic cover colors, animations toggle, iOS-style horizontal navigation transitions, frosted dark glass cards/dialogs, and system predictive-back preview disabled. Animations respect the system animation scale.
 - **Profile**: editable display name and profile photo stored locally; Home greeting is time-aware.
@@ -92,7 +92,7 @@ Captured on an Android 13 x86_64 emulator (`1080 × 2340`) from the older `v0.1.
 - **Personalized Home**: builds a taste profile from Liked songs, listening history, and your playlists (each source can be toggled) and ranks Home recommendations accordingly. Home shows generated **Made For You** / **Mix: <artist>** hero cards, a **Saran Untukmu** row (only artist-matched or seed-radio tracks; hidden when no relevant candidates are available — never generic Trending fallback), and a taste summary chip; a tune modal in the Home header switches personalization on/off, selects sources, and picks **Familiar / Seimbang / Jelajah** discovery mode. Preferences persist on-device and Home refreshes softly on changes.
 - **In-app update**: checks GitHub Releases automatically when the app opens (once per process) and manually from Settings -> General -> Updates. When a newer beta is available at launch, a global dialog appears with **Update sekarang** (downloads the APK with progress and opens the system installer via FileProvider) and **Update nanti** (dismisses the prompt while keeping the update available in Settings). Shows installed vs latest version and release notes, and falls back to the public `releases.atom` feed when the GitHub API is rate-limited. Release builds accept only canonical `AerooMusic-<tag>.apk` assets (never `-debug.apk`) and verify package, version, non-downgrade, and signing certificate before install. Downloaded update APKs are also saved to the phone's public `Download/AerooMusic-<tag>.apk` folder before verification (MediaStore on Android 10+, legacy public Downloads on Android 8-9), so the file survives an uninstall for manual installation or migration.
 - **Update notifications**: a high-importance `app_updates` notification channel, Android 13+ notification permission prompt after onboarding, WorkManager periodic background update check (15-minute minimum, network-connected) plus foreground checks, one notification per release tag via SharedPreferences dedupe, and notification tap that opens the in-app update dialog. Notifications are near-real-time polling, not instant server push; true push would require FCM/backend infrastructure.
-- **Search hardening**: signed-out Search bootstraps a live guest identity, sends a browser User-Agent, refreshes/retries once on HTTP 401/403, and falls back to the lightweight client if recovery fails. Localized dotted durations (`3.33`) and localized `Lagu` rows are parsed correctly; unknown durations are hidden instead of showing `0:00`.
+- **Search hardening**: signed-out Search bootstraps a live guest identity, sends a browser User-Agent, refreshes/retries once on HTTP 401/403, and falls back to the lightweight client if recovery fails. Beta.11 adds a 6-hour TTL to the lightweight guest config, a forced refresh that mints a fresh visitor id instead of reusing a rejected one, and a 401/403 retry with the new identity, fixing "The music service refused this request (403)". Localized dotted durations (`3.33`) and localized `Lagu` rows are parsed correctly; unknown durations are hidden instead of showing `0:00`.
 - **Backup & restore (Settings -> General)**: versioned JSON export/import for playlists, liked tracks, recent-play history, and safe preferences via Android's document picker. Strict schema validation, duplicate-free merge, existing-data preservation; tokens, visitor data, caches, and downloaded audio are excluded.
 - **Settings tabs**: General and Developer & Support, including developer credit (KanaeL Dev), Saweria support link, and attribution.
 - **Logo**: user-provided AerooMusic artwork used for the launcher icon and in-app logo.
@@ -104,19 +104,19 @@ Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, H
 
 ## Installation
 
-> **Current public release (`v0.1.0-beta.9`):** production-signed pre-release, `versionCode 9`, non-debuggable. Download the canonical asset [AerooMusic-v0.1.0-beta.9.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.9/AerooMusic-v0.1.0-beta.9.apk) (24,075,498 bytes; SHA-256 `a4473a9246f0aaafe8080d40b83e7eda0f19923f2cf668fc89ba00ef4f0d3195`; production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`) or download from the [website](https://aeroomusic.kanaeldev.dpdns.org/).
+> **Current public release (`v0.1.0-beta.11`):** production-signed pre-release, `versionCode 11`, non-debuggable. Download the canonical asset [AerooMusic-v0.1.0-beta.11.apk](https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.11/AerooMusic-v0.1.0-beta.11.apk) (24,091,882 bytes; SHA-256 `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`; production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`) or download from the [website](https://aeroomusic.kanaeldev.dpdns.org/).
 >
-> **Older beta builds:** if the previous build used a different signing key, first export a backup from **Settings -> General -> Backup data -> Ekspor backup**, save the JSON outside the app, uninstall the old build, clean-install beta.9, then import the backup. Downloaded audio is not included in backups. See [docs/BETA_INSTALL_GUIDE.md](docs/BETA_INSTALL_GUIDE.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md), and [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+> **Older beta builds:** if the previous build used a different signing key, first export a backup from **Settings -> General -> Backup data -> Ekspor backup**, save the JSON outside the app, uninstall the old build, clean-install beta.11, then import the backup. Downloaded audio is not included in backups. See [docs/BETA_INSTALL_GUIDE.md](docs/BETA_INSTALL_GUIDE.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md), and [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 Use the GitHub **Releases** page or the website to download the latest pre-release APK; the binary is not committed to this repository.
 
-> **Android install warning:** On Android with developer verification active, the system installer may show **"Tidak dapat memverifikasi developer aplikasi" / "Cannot verify the app developer"** with `Tetap install` / `Install anyway` and `Tutup` / `Close`. This is Android's standard sideloading warning for apps outside Play Store whose developer is not enrolled in Android Developer Verification — it is not a virus detection. AerooMusic beta.9 is production-signed; verify the SHA-256 above and tap **Tetap install** to continue. The app requests only Internet, network state, notifications, foreground media playback, wake lock, installer permission for updates, and (Android 8–9 only) legacy Downloads write access; it does not request contacts, SMS, location, camera, or microphone. Removing this system prompt permanently requires enrolling the package `com.aeroomusic.app` and its production signing certificate in the Google Android Developer Console (account and identity verification required; not done yet).
+> **Android install warning:** On Android with developer verification active, the system installer may show **"Tidak dapat memverifikasi developer aplikasi" / "Cannot verify the app developer"** with `Tetap install` / `Install anyway` and `Tutup` / `Close`. This is Android's standard sideloading warning for apps outside Play Store whose developer is not enrolled in Android Developer Verification — it is not a virus detection. AerooMusic beta.11 is production-signed; verify the SHA-256 above and tap **Tetap install** to continue. The app requests only Internet, network state, notifications, foreground media playback, wake lock, installer permission for updates, and (Android 8–9 only) legacy Downloads write access; it does not request contacts, SMS, location, camera, or microphone. Removing this system prompt permanently requires enrolling the package `com.aeroomusic.app` and its production signing certificate in the Google Android Developer Console (account and identity verification required; not done yet).
 
 - On a device, allow installation from the source used to download the file, then install the APK.
 - Or install the current production build over ADB:
 
 ```bash
-adb install -r AerooMusic-v0.1.0-beta.9.apk
+adb install -r AerooMusic-v0.1.0-beta.11.apk
 ```
 
 - Verify the SHA-256 and certificate fingerprint before installing (see `docs/RELEASE_VERIFICATION.md`). Back up important data before replacing an existing beta build.
@@ -133,19 +133,18 @@ adb install -r AerooMusic-v0.1.0-beta.9.apk
 
 ## Verification Status
 
-Verified on Android 13 x86_64 emulator (`emulator-5554`, `1080x2340`) with the production-signed beta.9 build on 2026-12-30:
+Verified for beta.11 on 2026-12-30 (production APK metadata/signing verified; live emulator checks run on the Android 13 x86_64 debug build from the same source):
 
-- Build: `assembleRelease -PaerooReleaseLine=beta9` succeeds; APK `AerooMusic-v0.1.0-beta.9.apk` is 24,075,498 bytes, package `com.aeroomusic.app`, `versionCode 9`, `versionName 0.1.0`, non-debuggable, v2 signature verified with production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
-- Unit tests: 108 tests across 18 suites, 0 failures (90 tests / 16 suites via `testDebugUnitTest`, including `SearchFallbackPolicyTest` 3, `UpdateRepositoryParsingTest` 9, `UpdateSecurityTest` 17, `SearchDurationParsingTest` 4, `AnonymousWebConfigTest` 3, `BackupCodecTest` 11; plus 18 tests / 2 suites via `:domain:queue:test`).
-- Fresh install + onboarding: live Home loaded with Trending Now; notification channel `app_updates` created and WorkManager update job scheduled; Android 13 notification permission prompt shown after onboarding.
-- Trending Now: both Home Trending tile and `See all` open the dedicated `Trending Now` screen with 20 global popular tracks, `Putar semua`, `Acak`, and ranked rows; Back returns to Home.
-- Search timeout fix: search query `sekian` and `Tulus` tested on emulator with the 45-second search budget and 12-second primary fallback; results load without the "Search timed out" error and no HTTP 403 or `FATAL EXCEPTION`.
-- Publishing: GitHub pre-release `v0.1.0-beta.9` serves the canonical asset matching SHA-256 `a4473a9246f0aaafe8080d40b83e7eda0f19923f2cf668fc89ba00ef4f0d3195`; website `https://aeroomusic.kanaeldev.dpdns.org/` serves the updated page and APK.
+- Build: `assembleRelease -PaerooReleaseLine=beta9` succeeds; APK `AerooMusic-v0.1.0-beta.11.apk` is 24,091,882 bytes, package `com.aeroomusic.app`, `versionCode 11`, `versionName 0.1.0`, non-debuggable, v2 signature verified with production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+- Unit tests: 113 tests across 19 suites, 0 failures (90 tests / 16 suites via `testDebugUnitTest` and module test tasks, including `SearchFallbackPolicyTest` 3, `UpdateRepositoryParsingTest` 9, `UpdateSecurityTest` 17, `SearchDurationParsingTest` 4, `AnonymousWebConfigTest` 3, `BackupCodecTest` 11; plus 23 tests / 3 suites via `:domain:queue:test`, including `PlaybackQueueControllerTest` 5 and `AutoQueueEngineTest` 11).
+- Queue Play All fix: `PlaybackQueueControllerTest` 5 passes — Play All order preserved across skips with zero radio refill calls, short/single-track Play All does not refill, shuffle stays within playlist order, remove-from-queue keeps order, and single pick still builds Auto mix.
+- Search 403 fix: guest config refresh/TTL and forced-refresh minted visitor paths compile into the beta.11 release; debug live check on the Android 13 emulator searched `sekian` and rendered `Top result` playlist `sekian terimakasih` with `BitChord: search:ALL ok` and no 403.
+- Publishing: GitHub pre-release `v0.1.0-beta.11` serves the canonical asset matching SHA-256 `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`; website `https://aeroomusic.kanaeldev.dpdns.org/` serves the updated page and APK.
 
 Not yet verified live / known test gaps:
 
-- In-place update between two production-signed releases (needs a later beta.9+ release; signer-compatible verifier logic is unit-tested).
-- Physical-device verification of final beta.9, cellular/mobile-data behavior, lock-screen/Bluetooth controls, and screen-off battery behavior.
+- In-place update beta.9 → beta.10 was verified live on the Android 13 emulator; beta.10 → beta.11 uses the same production signer path and signer-compatible verifier unit tests, but was not repeated as a live install on the emulator for this build.
+- Physical-device verification of final beta.11, cellular/mobile-data behavior, lock-screen/Bluetooth controls, and screen-off battery behavior.
 - Successful lyrics translation path (failed on test emulator), API 26-28 poster storage/share runtime, and download retry/cancel under failing networks.
 - Androids other than the Android 13 x86_64 emulator.
 
@@ -154,9 +153,9 @@ Not yet verified live / known test gaps:
 - Beta software: crashes, incomplete flows, and data resets are possible.
 - Music availability, playback URLs, metadata, lyrics, and artwork can break or change when an upstream provider changes. Access can be rate-limited or return HTTP 403.
 - Update notifications are near-real-time WorkManager polling (Android minimum period 15 minutes) plus foreground checks, not instant FCM/server push. Android 13+ requires notification permission after onboarding; denying it leaves the in-app update dialog working.
-- Moving from a beta build signed with a different key requires backup export, uninstall, clean install beta.9, and import; downloaded audio is not included in backups.
+- Moving from a beta build signed with a different key requires backup export, uninstall, clean install beta.11, and import; downloaded audio is not included in backups.
 - Android's system installer can show the developer-verification warning **"Tidak dapat memverifikasi developer aplikasi"** because the package is sideloaded and not yet enrolled in Android Developer Verification. It is not a malware alert; tap **Tetap install**. This OS prompt cannot be removed by app code; permanent removal requires Google Android Developer Console enrollment for `com.aeroomusic.app` with production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
-- Real-device lock-screen/screen-off/headset behavior and cellular-data behavior are **Not yet fully tested**. Physical QA of the final beta.9 build is pending phone reconnection.
+- Real-device lock-screen/screen-off/headset behavior and cellular-data behavior are **Not yet fully tested**. Physical QA of the final beta.11 build is pending phone reconnection.
 - Genre-locked auto queue with a real API key is **Not yet fully tested**.
 - Download retry/cancel under failing networks, search behavior under very slow networks, and successful lyrics translation are **Not yet fully tested**.
 - Playlist recommendations on Home come from curated home shelves; if none are returned, the hero falls back to the single-track card.
@@ -171,7 +170,7 @@ Not yet verified live / known test gaps:
 Report bugs and feedback via GitHub Issues on this repository. Please include:
 
 - Device model and Android version.
-- AerooMusic version/tag (`v0.1.0-beta.9` or latest) and build type (release, production-signed).
+- AerooMusic version/tag (`v0.1.0-beta.11` or latest) and build type (release, production-signed).
 - Clear reproduction steps and what you expected vs. what happened.
 - Relevant logcat lines or screenshots if available.
 - Do **not** include API keys, tokens, passwords, or personal data.
@@ -203,4 +202,4 @@ Third-party components and data sources retain their own licenses, terms, and at
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.9` (and earlier betas).
+See [CHANGELOG.md](CHANGELOG.md) for the real changes in `v0.1.0-beta.11` (and earlier betas).

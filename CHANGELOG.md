@@ -2,6 +2,48 @@
 
 All notable changes to AerooMusic are recorded here. The project uses `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.11] - 2026-12-30 (production-signed, published)
+
+Eleventh public beta pre-release, published so production-signed beta.10 installs can update in place from inside the app. App version `0.1.0` (`versionCode 11`); tag `v0.1.0-beta.11`; channel Beta (Pre-release); published on GitHub Releases and the website. Canonical APK `AerooMusic-v0.1.0-beta.11.apk`, 24,091,882 bytes, SHA-256 `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+
+- Release: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.11`
+- Asset: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.11/AerooMusic-v0.1.0-beta.11.apk`
+- Website: `https://aeroomusic.kanaeldev.dpdns.org/` (download links use `?v=20261230e`)
+
+### Fixed
+
+- **Search HTTP 403 on guest search:** the lightweight guest client caches its config for 6 hours instead of forever, refreshes the guest identity once on 401/403, and mints a fresh visitor id from the YouTube bootstrap when the music home shell returns the same stale id. The signed-out catalog path also guarantees a forced refresh never reuses the rejected visitor id. Fixes "The music service refused this request (403)" on Search.
+- **Play All queue leaves the playlist:** `Play All` and `Shuffle` from playlist/album/artist/Trending detail enable a fixed playlist queue mode. Auto-queue genre/radio refills are disabled for that queue, so short playlists and the last few songs no longer pull in off-playlist tracks. Single-track user picks keep Auto mix/radio. Player shuffle is reset for pre-ordered playlists.
+- **Skip and append ordering:** `appendQueue` serializes pending appends instead of cancelling the unresolved tail, so playlist tracks can no longer be truncated by a concurrent refill. `next()` waits briefly for the next playlist item to finish resolving before skipping. Removing a track from the queue keeps the remaining order.
+- **Unit coverage:** new `PlaybackQueueControllerTest` (5 tests) covers Play All order through skips without refills, short/single-track Play All, single pick Auto mix, shuffle permutation, and remove-from-queue ordering.
+
+### Verification
+
+- Unit tests: 113 tests across 19 suites, 0 failures (including `PlaybackQueueControllerTest` 5 and `AnonymousWebConfigTest` 3).
+- Build: signed production beta.11 release (`-PaerooReleaseLine=beta9`, `versionCode 11`) builds cleanly; `apksigner verify --print-certs` reports v2 Verified and production signer SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`; APK is 24,091,882 bytes, `versionName 0.1.0`, non-debuggable.
+- Debug build live check on Android 13 x86_64 emulator: Search query `sekian` returns results (`Top result` playlist `sekian terimakasih`) with `BitChord: search:ALL ok`; playlist detail opens with 37 songs and Play All wired. Streaming itself hit emulator network/YouTube extraction limits (`no playable clients`), unrelated to queue logic.
+- Queue behavior verified deterministically by `:domain:queue:test` (Play All + next/skip stays within playlist order, zero radio refill calls).
+- GitHub pre-release and website serve the canonical beta.11 artifact and updated page with the new hash and cache-busted links.
+
+## [0.1.0-beta.10] - 2026-12-30 (production-signed, published)
+
+Tenth public beta pre-release, published so production-signed beta.9 installs can update in place from inside the app. App version `0.1.0` (`versionCode 10`); tag `v0.1.0-beta.10`; channel Beta (Pre-release); published on GitHub Releases and the website. Canonical APK `AerooMusic-v0.1.0-beta.10.apk`, 24,075,498 bytes, SHA-256 `d241662e6c3c13e0c2ab64abf5a5bd32b77bb973436e260d161c1299bc01b2bd`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+
+- Release: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.10`
+- Asset: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.10/AerooMusic-v0.1.0-beta.10.apk`
+- Website: `https://aeroomusic.kanaeldev.dpdns.org/` (download links use `?v=20261230d`)
+
+### Changed
+
+- Version bump only (`versionCode 9` to `10`); Search timeout/fallback fixes, the global Trending Now chart and dedicated screen, update notifications, Now Playing upgrade, and the rest of the beta.9 feature set are carried forward unchanged. Same production signing key, so beta.9 updates in place.
+
+### Verification
+
+- Unit tests: 108 tests across 18 suites, 0 failures (90 tests / 16 suites via `testDebugUnitTest`, 18 tests / 2 suites via `:domain:queue:test`).
+- Build: signed production beta.10 release (`-PaerooReleaseLine=beta9`, `versionCode 10`) builds cleanly; `apksigner verify --print-certs` reports v2 Verified and production signer SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`; APK is 24,075,498 bytes and non-debuggable.
+- Emulator production beta.10 (Android 13 x86_64): installed production-signed beta.9, checked update from the app, downloaded the canonical beta.10 APK from GitHub Releases, verified signer/versionCode, and opened the system installer in place; no app `FATAL EXCEPTION`.
+- GitHub pre-release and website serve the canonical beta.10 artifact and updated page; website contains the new hash and cache-busted links, with no references to upstream data sources.
+
 ## [0.1.0-beta.9] - 2026-12-30 (production-signed, published)
 
 Ninth public beta pre-release. App version `0.1.0` (`versionCode 9`); tag `v0.1.0-beta.9`; channel Beta (Pre-release); published on GitHub Releases and the website. Canonical APK `AerooMusic-v0.1.0-beta.9.apk`, 24,075,498 bytes, SHA-256 `a4473a9246f0aaafe8080d40b83e7eda0f19923f2cf668fc89ba00ef4f0d3195`, package `com.aeroomusic.app`, non-debuggable, v2-signed with production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.

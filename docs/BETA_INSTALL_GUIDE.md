@@ -23,20 +23,21 @@ Before installing:
 
 Certificate expectation for the current release line:
 
-- `v0.1.0-beta.9` and later use the production certificate with SHA-256
+- Production releases from `v0.1.0-beta.9` onward (including current
+  `v0.1.0-beta.11`) use the production certificate with SHA-256
   `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`,
   pinned in the app source and published with the release. Never install a
-  beta.9+ APK whose certificate does not match this production fingerprint.
+  production-line APK whose certificate does not match this fingerprint.
 
 Unsigned `app-release-unsigned.apk` files and internal test APKs are not public
 builds.
 
 Published release checksum:
 
-- `v0.1.0-beta.9` (republished 2026-12-30): 24,075,498 bytes, SHA-256
-  `a4473a9246f0aaafe8080d40b83e7eda0f19923f2cf668fc89ba00ef4f0d3195`,
+- `v0.1.0-beta.11` (published 2026-12-30): 24,091,882 bytes, SHA-256
+  `bc7ea04c14d7c978240712dc8c8aad5baded966578679e1a32ae8be82d0cf480`,
   production certificate `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
-  Downloaded update APKs from beta.9+ are saved to the phone's public
+  Downloaded update APKs from beta.11+ are saved to the phone's public
   `Download/` folder, so a downloaded update stays available after an uninstall.
 
 ## 2. Install on a phone
@@ -50,7 +51,7 @@ Published release checksum:
    memverifikasi developer aplikasi"** ("Cannot verify the app developer"),
    tap **Tetap install** — not **Tutup**. This is Android's standard sideload
    warning for an app outside Play Store whose developer is not yet enrolled
-   in Android Developer Verification; it is not a virus detection. The beta.9
+   in Android Developer Verification; it is not a virus detection. The beta.11
    APK is production-signed; compare the SHA-256 above if you want to verify
    the file. AerooMusic only requests Internet, network state, notifications,
    foreground media playback, wake lock, installer access for updates, and
@@ -63,20 +64,20 @@ Published release checksum:
 ## 3. Install with ADB
 
 ```bash
-adb install AerooMusic-v0.1.0-beta.9.apk
+adb install AerooMusic-v0.1.0-beta.11.apk
 ```
 
 To update an existing production-signed build with the same key:
 
 ```bash
-adb install -r AerooMusic-v0.1.0-beta.9.apk
+adb install -r AerooMusic-v0.1.0-beta.11.apk
 ```
 
 ## 4. Updating from older public betas
 
 Builds signed with a different certificate cannot be installed over each other;
 Android rejects them with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. This applies to
-old debug-signed beta installs. To move to the production-signed beta.9 line
+old debug-signed beta installs. To move to the production-signed beta.11 line
 without losing local data:
 
 1. If the old build has **Settings -> General -> Backup data -> Ekspor backup**,
@@ -85,7 +86,7 @@ without losing local data:
    Downloaded audio files and provider secrets are not included.
 2. Uninstall the old build. Android removes its local data and downloaded audio
    because `allowBackup=false`; keep the backup JSON and re-download audio later.
-3. Install the production-signed beta.9 APK.
+3. Install the production-signed beta.11 APK.
 4. Open **Settings -> General -> Backup data -> Impor backup** and choose the
    saved JSON. Import merges without deleting existing data, de-duplicates
    tracks, and restores portable preferences.
