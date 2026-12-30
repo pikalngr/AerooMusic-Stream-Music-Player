@@ -171,10 +171,10 @@ separators consistently; malformed fingerprints fail closed.
 
 ## 7. Local validation performed
 
-- Unit tests: 104 tests across 17 suites, 0 failures (86 tests / 15 suites via
+- Unit tests: 105 tests across 17 suites, 0 failures (87 tests / 15 suites via
   `testDebugUnitTest`, including `BackupCodecTest` 11, `UpdateSecurityTest` 17
   with production certificate pinning and migration cases,
-  `UpdateRepositoryParsingTest` 8, `UpdateNotificationPolicyTest` 5,
+  `UpdateRepositoryParsingTest` 9, `UpdateNotificationPolicyTest` 5,
   `SearchDurationParsingTest` 4, `AnonymousWebConfigTest` 3; plus 18 tests /
   2 suites via `:domain:queue:test`).
 - Builds: signed legacy beta.8 release (`-PaerooReleaseLine=beta8`,
@@ -183,9 +183,11 @@ separators consistently; malformed fingerprints fail closed.
 - Published beta.8: `AerooMusic-v0.1.0-beta.8.apk`, 23,860,629 bytes, SHA-256
   `f04b359299ebfb073c3d6ea25f2dd41cb4ed822d2d19e0c8aa2170101bac71ab`, legacy v2
   signer `9c77b250266dee2ca46c89bc956c016d6c46e5ca637fc02cb64579ce8e905c09`.
-- Published beta.9: `AerooMusic-v0.1.0-beta.9.apk`, 24,075,450 bytes, SHA-256
-  `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824`, production
-  v2 signer `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+- Published beta.9: `AerooMusic-v0.1.0-beta.9.apk`, 24,075,498 bytes, SHA-256
+  `a251ebe4e1e8d974b12cc909d7529bfef23d0b11eb80d9283d41737a4b0fc20c`, production
+  v2 signer `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`
+  (republished 2026-12-30 with public-Downloads update saving; the previous
+  24,075,450-byte `27fe...2824` build is superseded).
   Both report package `com.aeroomusic.app`, expected versionCode 8/9, versionName
   `0.1.0`, and no debuggable flag. Both are published as GitHub pre-releases and
   live on the website; public downloads were re-hashed and matched. The
@@ -211,7 +213,10 @@ separators consistently; malformed fingerprints fail closed.
   `Rilis produksi beta.9 memakai kunci tanda tangan baru dan tidak bisa
   memperbarui beta.8 langsung. Ekspor backup di Settings > General > Backup
   data, uninstall AerooMusic beta.8, install APK beta.9, lalu impor backup di
-  Settings > General > Backup data.`
+  Settings > General > Backup data.` With the public-Downloads fix QA build,
+  the downloaded APK was also saved to `/sdcard/Download/AerooMusic-v0.1.0-beta.9.apk`
+  (24,075,450 bytes at QA time; MediaStore `Download/`, internal updates folder
+  empty) despite the migration verification failure.
 - Production beta.9 clean emulator install (Android 13 x86_64): completed
   onboarding, loaded live Home, opened the dedicated Trending Now screen from
   both Home entry points (`20 lagu sedang naik`, Play all / Acak), and Search

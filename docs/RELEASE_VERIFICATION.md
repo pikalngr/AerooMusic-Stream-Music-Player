@@ -7,7 +7,7 @@ APK from GitHub Releases.
 
 | Tag | Canonical asset | Size (bytes) | SHA-256 | Certificate SHA-256 |
 | --- | --- | ---: | --- | --- |
-| `v0.1.0-beta.9` (production) | `AerooMusic-v0.1.0-beta.9.apk` | 24,075,450 | `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824` | `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` |
+| `v0.1.0-beta.9` (production) | `AerooMusic-v0.1.0-beta.9.apk` | 24,075,498 | `a251ebe4e1e8d974b12cc909d7529bfef23d0b11eb80d9283d41737a4b0fc20c` | `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` |
 | `v0.1.0-beta.8` (legacy bridge) | `AerooMusic-v0.1.0-beta.8.apk` | 23,860,629 | `f04b359299ebfb073c3d6ea25f2dd41cb4ed822d2d19e0c8aa2170101bac71ab` | `9c77b250266dee2ca46c89bc956c016d6c46e5ca637fc02cb64579ce8e905c09` |
 
 - Release pages:
@@ -16,8 +16,12 @@ APK from GitHub Releases.
 - Canonical downloads:
   `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.9/AerooMusic-v0.1.0-beta.9.apk`
   and the equivalent `v0.1.0-beta.8` URL.
-- Website mirror: `https://aeroomusic.kanaeldev.dpdns.org/downloads/`.
-  Both GitHub and website downloads were re-hashed and matched on 2026-12-30.
+- Website mirror: `https://aeroomusic.kanaeldev.dpdns.org/` (download links use
+  `downloads/AerooMusic-v0.1.0-beta.9.apk?v=20261230b` to bypass an older
+  Cloudflare-cached copy of the previous beta.9 asset). Both GitHub and website
+  downloads were re-hashed and matched on 2026-12-30. The beta.9 asset was
+  republished at 24,075,498 bytes / `a251...fc20c`; the earlier 24,075,450-byte
+  `27fe...2824` build is superseded and should not be used for new installs.
 
 ## 1. Verify SHA-256 checksum
 

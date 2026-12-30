@@ -9,6 +9,7 @@ Yang baru dan diperbaiki:
 - Lirik word-synced: lirik mengikuti lagu, bisa tap untuk pindah posisi, dan tersedia terjemahan.
 - Share Poster: buat poster 9:16 dengan beberapa pilihan layout dan latar.
 - Quick Access dan Backup: pintasan di Home, plus ekspor/impor backup playlist, lagu disukai, riwayat, dan pengaturan.
+- Unduhan update: file APK update sekarang disimpan ke folder Download HP, jadi tetap ada walaupun aplikasi di-uninstall untuk migrasi.
 
 Cara update:
 - Dari beta.9 ke rilis berikutnya: bisa update langsung tanpa uninstall.

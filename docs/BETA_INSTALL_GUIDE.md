@@ -37,9 +37,13 @@ builds.
 
 Published release checksums (verified live on 2026-12-30):
 
-- `v0.1.0-beta.9`: 24,075,450 bytes, SHA-256
-  `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824`,
+- `v0.1.0-beta.9`: 24,075,498 bytes, SHA-256
+  `a251ebe4e1e8d974b12cc909d7529bfef23d0b11eb80d9283d41737a4b0fc20c`,
   production certificate `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`.
+  Downloaded update APKs from beta.9+ are saved to the phone's public
+  `Download/` folder; if you are migrating from the legacy beta.8 build, download
+  `AerooMusic-v0.1.0-beta.9.apk` to the phone first so it is available after
+  uninstalling beta.8.
 - `v0.1.0-beta.8` (legacy bridge): 23,860,629 bytes, SHA-256
   `f04b359299ebfb073c3d6ea25f2dd41cb4ed822d2d19e0c8aa2170101bac71ab`,
   legacy certificate `9c77b250266dee2ca46c89bc956c016d6c46e5ca637fc02cb64579ce8e905c09`.

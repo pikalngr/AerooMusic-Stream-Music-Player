@@ -26,10 +26,11 @@ limitations or unverified flows, not a promise that everything else is perfect.
   - `v0.1.0-beta.8`: `AerooMusic-v0.1.0-beta.8.apk`, 23,860,629 bytes, SHA-256
     `f04b359299ebfb073c3d6ea25f2dd41cb4ed822d2d19e0c8aa2170101bac71ab`, legacy
     certificate `9c77...e905c09`.
-  - `v0.1.0-beta.9`: `AerooMusic-v0.1.0-beta.9.apk`, 24,075,450 bytes, SHA-256
-    `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824`,
-    production certificate `215b...f4fd173`. Public downloads from GitHub and the
-    website were re-hashed and matched on 2026-12-30.
+  - `v0.1.0-beta.9`: `AerooMusic-v0.1.0-beta.9.apk`, 24,075,498 bytes, SHA-256
+    `a251ebe4e1e8d974b12cc909d7529bfef23d0b11eb80d9283d41737a4b0fc20c`,
+    production certificate `215b...f4fd173`. This asset was republished on
+    2026-12-30 with the public-Downloads update fix; public downloads from GitHub
+    and the website were re-hashed and matched.
 - Android cannot update legacy-signed beta.8 to production-signed beta.9 in
   place. Users must export a backup in beta.8, keep the JSON, uninstall, install
   beta.9, and import. Downloaded audio is not part of the backup and must be
@@ -39,6 +40,12 @@ limitations or unverified flows, not a promise that everything else is perfect.
 - The beta.8 updater recognizes the pinned production certificate and shows the
   export -> uninstall -> install beta.9 -> import flow instead of offering a
   direct install. A malformed or different fingerprint is rejected.
+- The published legacy beta.8 build saves update downloads only in app-private
+  storage (the old code cannot be changed retroactively), so its downloaded APK
+  disappears on uninstall. For migration from beta.8, download
+  `AerooMusic-v0.1.0-beta.9.apk` manually from GitHub Releases or the website
+  before uninstalling. Newer builds (beta.9+) publish completed update APKs to
+  the public `Download/` folder so future downloaded updates survive uninstall.
 - Release builds are not minified (`isMinifyEnabled=false`) until shrinking
   rules are verified. This is deliberate.
 - Release binaries must never be signed with the debug key beyond the beta.8
@@ -75,15 +82,23 @@ limitations or unverified flows, not a promise that everything else is perfect.
   production certificate for the migration message).
 - An APK signed with a different key fails closed. Android also rejects it with
   `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+- Completed update downloads are copied to the public `Download/` folder as
+  `AerooMusic-<tag>.apk` before verification: MediaStore on Android 10+ and
+  legacy public Downloads with `WRITE_EXTERNAL_STORAGE` (maxSdkVersion 28) on
+  Android 8-9. A failed signature check still leaves the APK in Downloads for
+  manual migration; installation continues from the verified app-private copy.
 - Live updater/notification QA against the published `v0.1.0-beta.9` release
   passed on the Android 13 emulator: a legacy beta.8 QA build detected beta.9
   from GitHub Releases, posted the update notification, opened the update dialog
   from the notification tap, downloaded the canonical beta.9 APK to 100%, and
   then showed the expected signing-migration instructions instead of installing.
+  With the public-Downloads fix QA build, the same flow saved the APK to
+  `/sdcard/Download/AerooMusic-v0.1.0-beta.9.apk` (24,075,450 bytes at QA time,
+  MediaStore row `Download/`), and the internal updates folder was empty.
 - A later production-signed in-place update remains unverified until a newer
   production release exists; signer-compatible verification and migration
   refusal are unit-tested (`UpdateSecurityTest` 17, `UpdateRepositoryParsingTest`
-  8). Fixtures cover API/Atom parsing, canonical beta.9 asset selection,
+  9). Fixtures cover API/Atom parsing, canonical beta.9 asset selection,
   debug-asset exclusion, malformed metadata, 404, corrupt/incomplete APK,
   package/signer/downgrade failures, and the migration message.
 
