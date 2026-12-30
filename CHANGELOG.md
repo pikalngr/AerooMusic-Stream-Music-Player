@@ -2,6 +2,89 @@
 
 All notable changes to AerooMusic are recorded here. This project follows a simple beta versioning scheme using `v0.1.0-beta.N` pre-release tags.
 
+## [0.1.0-beta.9] - 2026-12-30 (production-signed, published)
+
+Ninth public beta pre-release. App version: `0.1.0` (`versionCode 9`); release tag: `v0.1.0-beta.9`; channel: Beta (Pre-release). Published as a GitHub pre-release and on the website. The canonical APK is `AerooMusic-v0.1.0-beta.9.apk`, 24,075,450 bytes, SHA-256 `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173` (DN `CN=Pikal Nugraha, OU=AerooMusic, O=KanaelDev, L=Kuningan, ST=Jawa Barat, C=ID`).
+
+- Release: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.9`
+- Asset: `https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/download/v0.1.0-beta.9/AerooMusic-v0.1.0-beta.9.apk`
+- Website: `https://aeroomusic.kanaeldev.dpdns.org/` (page, SHA-256, and both beta.9/beta.8 downloads verified live on 2026-12-30)
+
+### Fixed
+
+- **Search HTTP 403 regression:** signed-out Search bootstraps a live WEB_REMIX guest identity from the music.youtube.com shell (client version, visitor id, API key), sends an explicit browser User-Agent, keeps the guest visitor separate from the signed-in visitor, refreshes and retries once on HTTP 401/403, and falls back to the lightweight InnerTube client only if recovery still fails. Root cause: anonymous Search used the stale `WEB_REMIX_VERSION` (`1.20250101.01.00`), never bootstrapped anonymous guest config/visitor data, sent no browser User-Agent, and had no signed-out 403 recovery; propagating primary catalog failures exposed the previously masked failure. Live host probes of stale/live version, visitor data, and User-Agent combinations all returned HTTP 200, so the exact server-side trigger was not live-reproduced; the fix closes the identified guest-identity/header/recovery gaps and restores Search-specific Forbidden fallback.
+- **Localized durations:** live `hl=id` responses use dotted durations (`3.33`, `3.55`) and the localized type word `Lagu`. The parser now accepts dotted durations and localized type words and hides unknown durations instead of showing `0:00`, which also prevented `Lagu` from being shown as the artist.
+- **Trending Now navigation:** the Home quick-access Trending tile and the Trending Now "See all" action previously jumped to Library. Both now open a dedicated ranked `TrendingScreen` (20-track list, Play all / Shuffle, per-track play, loading/empty/error/offline states), backed by `Routes.TRENDING` and `playTrendingAll(shuffle)`.
+- Provider failures are classified into typed errors (timeout, HTTP 401/403/429/5xx, parse, network); HTTP 403 shows a provider-neutral message. Repository failure logs redact URLs, query parameters, tokens, and credentials.
+- Spotify trending fetch timeout reduced from 25 seconds to 8 seconds.
+- Sleep timer ownership moved from the ViewModel coroutine to `YtPlaybackService` (`MediaSessionService`): deadline persisted in DataStore, restored when the service starts, pauses playback at expiry, and clears the deadline. Manual force-stop still stops the service per Android limits.
+
+### New
+
+- **App-update notifications:** high-importance `app_updates` notification channel, `POST_NOTIFICATIONS` prompt after onboarding on Android 13+, WorkManager periodic update check (15-minute minimum, network-connected constraint, immediate check on permission grant) plus notifier calls from foreground update checks, one notification per release tag via SharedPreferences dedupe, and notification tap opens the in-app update dialog. Notification failures never block the existing update dialog/check flow. Delivery is near-real-time polling within Android scheduling limits, not instant server push; true push would require FCM/backend infrastructure.
+- **Updater hardening:** release builds accept only canonical `AerooMusic-<tag>.apk` assets, never `-debug.apk`. Downloads and cached APKs are verified for package name, expected semver/versionCode, no downgrade, and signer certificate compatibility before install, with clear error messages. A legacy beta.8 install that sees the pinned production-signed beta.9 refuses direct install and shows the backup -> uninstall -> install beta.9 -> import guidance.
+- Also included from the beta.8 base: upgraded Now Playing (ambient cover palette, swipe-down dismiss, lyric preview, next-track preview, poster entry), word-synced lyrics with translation toggle, 9:16 Share Poster editor, Home Quick Access tiles, Backup & restore (versioned JSON for playlists, liked tracks, recent history, safe preferences; downloaded audio excluded), and Settings Backup data UI.
+
+### Release preparation
+
+- Production certificate pinned in `PINNED_PRODUCTION_SIGNER_SHA256`; fingerprint comparison normalizes case and colon/whitespace separators, requires a strict 64-hex value, and fails closed.
+- Fail-closed, separated release signing: default `-PaerooReleaseLine=beta8` builds `versionCode 8` and reads only local git-ignored `legacy-keystore.properties`; `-PaerooReleaseLine=beta9` builds `versionCode 9` and reads only local git-ignored `keystore.properties`. A missing or incomplete selected file yields an unsigned internal-only release and never falls back to the other identity. Signing files remain git-ignored.
+- Added `PRIVACY_POLICY.md`, `docs/SIGNING_MIGRATION.md`, `docs/BETA_INSTALL_GUIDE.md`, `docs/KNOWN_ISSUES.md`, and `docs/RELEASE_VERIFICATION.md`.
+
+### Verification
+
+- Unit tests: 104 tests across 17 suites, 0 failures (`BackupCodecTest` 11, `UpdateSecurityTest` 17, `UpdateRepositoryParsingTest` 8, `UpdateNotificationPolicyTest` 5, `SearchDurationParsingTest` 4, `AnonymousWebConfigTest` 3, plus existing suites; `domain:queue` contributes 18 tests across 2 suites separately).
+- Build: signed production beta.9 release (`-PaerooReleaseLine=beta9`, `versionCode 9`) builds cleanly; `apksigner verify --print-certs` reports v2 Verified and production signer SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`; APK is 24,075,450 bytes and non-debuggable. Public GitHub asset download re-hashed and matched `27fe2637a58e7d80187ca7c38e8c28127d3571acde3e3425c49ff9a2f54d2824`; website beta.9 and beta.8 downloads matched their published hashes.
+- Emulator production beta.9 (Android 13 x86_64, fresh install): onboarding completed and live Home loaded; both Trending entry points opened the dedicated Trending screen with `20 lagu sedang naik` plus Play all / Acak; Search `Tulus` returned `Teh Hijau` / `Tulus` / `3:33` with no 403; channel `app_updates` created and WorkManager job scheduled; no app `FATAL EXCEPTION` in logcat.
+- Live updater/notification end-to-end: the legacy beta.8 QA build with the published GitHub beta.9 release available posted notification id 2560 on channel `app_updates` (`Update AerooMusic tersedia` / `Versi v0.1.0-beta.9 sudah tersedia. Ketuk untuk membuka pembaruan.`); tapping it opened the update dialog (`Terpasang: v0.1.0-beta.8`, `Terbaru: v0.1.0-beta.9`, published release notes); `Update sekarang` downloaded the canonical beta.9 asset with progress 25%..100%, then showed the expected legacy -> production migration message instead of installing (signing mismatch).
+- Emulator migration e2e (production-signed beta.9 candidate): direct in-place install of beta.9 over legacy beta.8 rejected with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`; SAF backup export from beta.8, uninstall, beta.9 install, and SAF import restored identical preferences, liked tracks, recent tracks, and playlists (downloaded audio excluded as documented).
+- Physical QA on Infinix X6873 (Android 16) was previously performed with the protected beta.8 candidate over Wi-Fi (airplane mode on): Search results loaded (Hindia, Tulus) with one intermittent HTTP 403 (`The music service refused this request (403).`) seen on the same device before the fix. Physical-device verification of the final beta.9 build, cellular/mobile-data behavior, and background notification scheduling on a physical phone remain unverified.
+
+### Still unverified / known gaps in beta.9
+
+- Live in-place update between two production-signed releases (requires a later published beta.9+ build); the signer-compatible path is unit-tested and the migration path is live-verified.
+- Full physical-device beta.8 -> beta.9 migration (uninstall deletes phone data); verified on emulator only.
+- Cellular/mobile data, lock-screen/Bluetooth controls, and screen-off battery behavior on a physical device.
+- Successful lyrics translation path (translation failed on the test emulator), API 26-28 poster storage/share runtime, and download retry/cancel under failing networks.
+- Update notifications are WorkManager polling (minimum 15 minutes) plus foreground checks, not FCM instant push.
+
+## [0.1.0-beta.8] - 2026-12-30 (legacy-signed migration bridge, published)
+
+Eighth public beta pre-release. App version: `0.1.0` (`versionCode 8`); release tag: `v0.1.0-beta.8`; channel: Beta (Pre-release). Published as a GitHub pre-release (`https://github.com/pikalngr/AerooMusic-Stream-Music-Player/releases/tag/v0.1.0-beta.8`) and linked from the website as the migration bridge. The canonical APK is `AerooMusic-v0.1.0-beta.8.apk`, 23,860,629 bytes, SHA-256 `f04b359299ebfb073c3d6ea25f2dd41cb4ed822d2d19e0c8aa2170101bac71ab`, package `com.aeroomusic.app`, non-debuggable, v2-signed with the legacy beta.1-7 certificate SHA-256 `9c77b250266dee2ca46c89bc956c016d6c46e5ca637fc02cb64579ce8e905c09` (`CN=Android Debug`). This is a one-time bridge, not the long-term production identity.
+
+- Beta.1 through beta.7 upgrade in place to beta.8 with data intact (same legacy certificate). Users then export a backup in beta.8 (Settings -> General -> Backup data), uninstall beta.8, clean-install production-signed beta.9, and import the backup; downloaded audio is not included in the backup.
+- Beta.8 predates the beta.9 Search 403/duration fixes, Trending Now navigation fix, and app-update notifications; it does not include those later fixes.
+- Protected reference candidates: `build/release-candidates/AerooMusic-v0.1.0-beta.8.apk` (legacy line, matches published asset) and `build/release-candidates/AerooMusic-v0.1.0-beta.9.apk` (superseded pre-fix beta.9 candidate, 23,860,629 bytes, SHA-256 `1eda10b3da2996f31146dfcaae38008fcf027aef32822ac92cc364c039d2c80f`, kept untouched for history).
+
+### New Features (beta.8 base)
+
+- **Now Playing upgrade:** per-track cover-palette ambient backdrop with animated light glows (respects animations setting), swipe-down dismiss, lyric preview row, next-track preview, and poster share entry.
+- **Word-synced lyrics:** karaoke sweep on word-timed lyrics, active-line highlight and auto-scroll, smooth local position interpolation, tap-to-seek, source/sync attribution, loading/not-found/offline/error states, and a translate toggle (Indonesian/English) with graceful offline/unavailable messages.
+- **Share Poster editor:** 9:16 1080x1920 PNG export (Focus/Card/Minimal layouts; Gradient/Cover/Solid backdrops) with cover, title, artist, album, branding, and source/license credit — no lyric text. Saves to `Pictures/AerooMusic` on Android 10+ and opens the Android share sheet; rendering runs off the main thread.
+- **Home Quick Access:** tiles for Liked, Recent, Trending (when available), and For You personalization alongside the hero deck and existing rows.
+- **Backup & restore:** versioned JSON export/import in Settings -> General -> Backup data for user playlists, liked tracks, recent-play history (max 60), and safe preferences. Strict schema validation, 2 MB cap, corrupt-file rejection, atomic merge, de-duplication, and existing-data preservation. Provider tokens, visitor data, sleep timer deadlines, search history, avatar paths, caches, and downloaded audio are excluded.
+
+### Fixed / Stabilized (beta.8 base)
+
+- Provider failures classified into typed errors; HTTP 403 provider-neutral message.
+- Repository failure logs redact URLs, query parameters, tokens, and credentials.
+- Spotify trending fetch timeout reduced from 25 seconds to 8 seconds.
+- Sleep timer ownership moved to `YtPlaybackService`; deadline persisted and restored across restarts.
+
+### Release Preparation (beta.8)
+
+- `versionCode 8` (`versionName 0.1.0`, displayed as `0.1.0-beta.8`), legacy-signed bridge.
+- Production certificate pinning (`215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`), strict fingerprint normalization, fail-closed separated release signing, and hardened updater asset/signer verification were prepared in this cycle and completed in beta.9.
+- Added `PRIVACY_POLICY.md`, `docs/SIGNING_MIGRATION.md`, `docs/BETA_INSTALL_GUIDE.md`, `docs/KNOWN_ISSUES.md`, and `docs/RELEASE_VERIFICATION.md`.
+
+### Verification (beta.8 bridge)
+
+- Build/verification: legacy beta.8 APK assembled, non-debuggable, `versionCode 8`, v2 signature verified with legacy signer `9c77b250266dee2ca46c89bc956c016d6c46e5ca637fc02cb64579ce8e905c09`; lexical checksum matched the published asset `f04b3592...` after publication.
+- Unit tests at the bridge build stage: 99 tests across 16 suites, 0 failures.
+- Emulator (Android 13 x86_64): beta.7 (`versionCode 7`) updated in place with legacy beta.8; `firstInstallTime` unchanged, preferences bytes identical, download index and audio unchanged, app launched without fatal exception. A same-version APK signed with a temporary other test key was rejected with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` and existing data stayed unchanged.
+- Emulator migration e2e (with production-signed beta.9 candidate): direct in-place install rejected with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`; SAF backup export from beta.8 (85,437 bytes), uninstall, beta.9 install, and SAF import restored identical preferences, liked tracks, recent tracks, and playlists (downloaded audio correctly excluded).
+- Physical QA on Infinix X6873 (Android 16) with the protected beta.8 candidate (`versionCode 8`, Wi-Fi on, airplane mode on): Search results loaded (Hindia, Tulus); an earlier intermittent HTTP 403 was seen and investigated for the beta.9 fix.
+
 ## [0.1.0-beta.7] - 2026-12-29
 
 Seventh public beta pre-release. App version: `0.1.0` (`versionCode 7`); release tag: `v0.1.0-beta.7`; channel: Beta (Pre-release).

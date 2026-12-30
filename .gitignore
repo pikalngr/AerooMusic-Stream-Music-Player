@@ -24,6 +24,7 @@ Thumbs.db
 .env
 .env.*
 keystore.properties
+legacy-keystore.properties
 signing.properties
 *.hprof
 *.log
