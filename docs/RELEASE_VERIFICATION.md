@@ -23,6 +23,15 @@ APK from GitHub Releases.
   republished at 24,075,498 bytes / `a251...fc20c`; the earlier 24,075,450-byte
   `27fe...2824` build is superseded and should not be used for new installs.
 
+Note: on Android devices with developer verification active, installing any
+sideloaded APK whose developer is not enrolled in Android Developer
+Verification shows the system screen `Keamanan & Privasi Android — Tidak dapat
+memverifikasi developer aplikasi` with `Tetap install` / `Tutup`. That is a
+sideloading developer-verification warning, not a malware detection; tap
+`Tetap install` after verifying the checksum and certificate above. Enrolling
+`com.aeroomusic.app` and its production signing certificate in the Google
+Android Developer Console is required to remove that OS warning permanently.
+
 ## 1. Verify SHA-256 checksum
 
 Download the APK from the official release page:

@@ -116,6 +116,8 @@ Some engine capabilities are not exposed in AerooMusic yet: crossfade/Automix, H
 
 Use the GitHub **Releases** page or the website to download the latest pre-release APK; the binary is not committed to this repository.
 
+> **Android install warning:** On Android with developer verification active, the system installer may show **"Tidak dapat memverifikasi developer aplikasi" / "Cannot verify the app developer"** with `Tetap install` / `Install anyway` and `Tutup` / `Close`. This is Android's standard sideloading warning for apps outside Play Store whose developer is not enrolled in Android Developer Verification — it is not a virus detection. AerooMusic beta.9 is production-signed; verify the SHA-256 above and tap **Tetap install** to continue. The app requests only Internet, network state, notifications, foreground media playback, wake lock, installer permission for updates, and (Android 8–9 only) legacy Downloads write access; it does not request contacts, SMS, location, camera, or microphone. Removing this system prompt permanently requires enrolling the package `com.aeroomusic.app` and its production signing certificate in the Google Android Developer Console (account and identity verification required; not done yet).
+
 - On a device, allow installation from the source used to download the file, then install the APK.
 - Or install the current production build over ADB:
 
@@ -160,6 +162,7 @@ Not yet verified live / known test gaps:
 - Only YouTube Music is supported. Music availability, playback URLs, metadata, lyrics, and artwork can break or change when the upstream provider changes. Unofficial access can be rate-limited or return HTTP 403.
 - Update notifications are near-real-time WorkManager polling (Android minimum period 15 minutes) plus foreground checks, not instant FCM/server push. Android 13+ requires notification permission after onboarding; denying it leaves the in-app update dialog working.
 - Beta.8 -> beta.9 changes signing keys: backup export in beta.8, uninstall, clean install beta.9, and import are required; downloaded audio is not included in backups.
+- Android's system installer can show the developer-verification warning **"Tidak dapat memverifikasi developer aplikasi"** because the package is sideloaded and not yet enrolled in Android Developer Verification. It is not a malware alert; tap **Tetap install**. This OS prompt cannot be removed by app code; permanent removal requires Google Android Developer Console enrollment for `com.aeroomusic.app` with production certificate SHA-256 `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`. Release-note and website instructions explain the prompt so users are not misled.
 - Real-device lock-screen/screen-off/headset behavior and cellular-data behavior are **Not yet fully tested**. Physical QA of the final beta.9 build is pending phone reconnection.
 - Last.fm genre-locked queue with a real API key is **Not yet fully tested**.
 - Download retry/cancel under failing networks, the 15-second search timeout under slow networks, and successful lyrics translation are **Not yet fully tested**.

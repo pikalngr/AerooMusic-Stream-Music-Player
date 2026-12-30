@@ -22,5 +22,6 @@ Cara update:
 - Dari beta.1-beta.7: update ke beta.8 dulu, ekspor backup, lalu ikuti langkah di atas.
 
 Catatan:
+- Saat instal, Android bisa menampilkan layar "Keamanan & Privasi Android: Tidak dapat memverifikasi developer aplikasi". Itu peringatan standar Android untuk APK di luar Play Store yang developernya belum terdaftar di verifikasi developer Google, bukan virus. Tekan "Tetap install" untuk lanjut. AerooMusic hanya meminta izin internet, notifikasi, dan pemasangan update; tidak ada akses kontak, SMS, lokasi, kamera, atau mikrofon.
 - Pengecekan update berjalan otomatis secara berkala (minimal sekitar 15 menit) dan saat aplikasi dibuka. Notifikasinya bukan push instan.
 - Backup mencakup playlist, lagu disukai, riwayat, dan pengaturan aman. File audio yang sudah diunduh tidak termasuk.

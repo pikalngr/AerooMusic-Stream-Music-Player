@@ -55,7 +55,17 @@ Published release checksums (verified live on 2026-12-30):
 2. Open the downloaded APK.
 3. If Android blocks installation, allow installs from that app in system
    settings, then return and tap Install.
-4. If prompted, allow notifications on Android 13+ so update alerts and
+4. If the **Keamanan & Privasi Android** screen says **"Tidak dapat
+   memverifikasi developer aplikasi"** ("Cannot verify the app developer"),
+   tap **Tetap install** — not **Tutup**. This is Android's standard sideload
+   warning for an app outside Play Store whose developer is not yet enrolled
+   in Android Developer Verification; it is not a virus detection. The beta.9
+   APK is production-signed; compare the SHA-256 above if you want to verify
+   the file. AerooMusic only requests Internet, network state, notifications,
+   foreground media playback, wake lock, installer access for updates, and
+   legacy Downloads write on Android 8–9; no contacts, SMS, location, camera,
+   or microphone.
+5. If prompted, allow notifications on Android 13+ so update alerts and
    playback notifications can be shown. Denying only suppresses OS notifications;
    in-app updates still work.
 

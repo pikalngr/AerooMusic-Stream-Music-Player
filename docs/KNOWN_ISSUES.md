@@ -51,6 +51,35 @@ limitations or unverified flows, not a promise that everything else is perfect.
 - Release binaries must never be signed with the debug key beyond the beta.8
   bridge. Debug APKs are internal test builds.
 
+## Installation warning (Android Developer Verification)
+
+- On Android devices with developer verification active, the system installer
+  can show the screen `Keamanan & Privasi Android — Tidak dapat memverifikasi
+  developer aplikasi` with `Tetap install` and `Tutup`. This is Android's
+  standard sideloading warning for an APK outside Play Store/participating
+  stores whose developer is not enrolled in Android Developer Verification
+  (which started applying in Indonesia and several other countries in 2026).
+  It is **not** a virus or malware detection.
+- Tapping `Tetap install` continues the install; `Tutup` cancels it. Users who
+  only tap `Tutup` may think the app was blocked. The website download section,
+  install steps, FAQ, and the published GitHub release notes now explicitly
+  explain the exact dialog, state that it is not a virus warning, and tell users
+  to tap `Tetap install`.
+- AerooMusic beta.9 is production-signed (certificate SHA-256
+  `215b7f6843a8207c173a22e9c90c26d65ab7168a6de68e6c317b938f1d4fd173`) and
+  declares only: Internet, network state, notifications, foreground service
+  (media playback), wake lock, request install packages (for in-app updates),
+  and legacy write-external-storage with `maxSdkVersion=28` (Android 8-9 only,
+  for saving downloaded updates to public Downloads). It does not request
+  contacts, SMS, call logs, location, camera, microphone, or broad file access.
+- The OS dialog cannot be suppressed by app code. Permanent removal requires
+  enrolling `com.aeroomusic.app` with Google Android Developer Verification /
+  Play Console, verifying the developer identity, and uploading an APK signed
+  with the production key to register the signing certificate. That enrollment
+  requires the owner's Google account and identity verification and has not
+  been completed here. The app continues to be distributed as a signed APK
+  outside Play Store until then.
+
 ## Backup and restore
 
 - Export/import covers user playlists, liked tracks, recent-play history (max

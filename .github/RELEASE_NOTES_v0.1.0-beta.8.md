@@ -9,6 +9,9 @@ Cara update:
   4. Buka Settings > General > Backup data > Impor backup, pilih file backup tadi.
   5. Download ulang lagu offline karena file audio tidak termasuk backup.
 
+Catatan instal:
+- Kalau Android menampilkan "Tidak dapat memverifikasi developer aplikasi" saat instal, itu peringatan standar untuk APK di luar Play Store yang developernya belum terdaftar di verifikasi developer Google, bukan virus. Tekan "Tetap install" untuk lanjut.
+
 Yang ada di beta.8:
 - Now Playing baru dengan warna sampul dan gesture geser ke bawah.
 - Lirik word-synced dengan terjemahan.
